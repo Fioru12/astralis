@@ -4,14 +4,16 @@
 
 ### Next-Gen 3D Solar System & Keplerian Orbital Simulation
 
-[![Three.js](https://img.shields.io/badge/Three.js-v0.170-000000?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Apri%20ASTRALIS%203D-0284c7?style=for-the-badge&logo=githubpages&logoColor=white)](https://fioru12.github.io/astralis/)
+[![Three.js](https://img.shields.io/badge/Three.js-v0.187-000000?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org/)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![NASA JPL](https://img.shields.io/badge/Orbits-NASA%20JPL-0B3D91?style=for-the-badge&logo=nasa&logoColor=white)](https://ssd.jpl.nasa.gov/)
-[![CI/CD](https://img.shields.io/badge/CI-Passing-2ea44f?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/Fioru12/astralis/actions)
-[![License: MIT](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](LICENSE)
+[![Quality checks](https://github.com/Fioru12/astralis/actions/workflows/ci.yml/badge.svg)](https://github.com/Fioru12/astralis/actions/workflows/ci.yml)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](LICENSE)
 
   <p align="center">
-    <b>Un visualizzatore 3D interattivo e immersivo dello spazio astronomico basato su effemeridi reali.</b>
+    <b>Un visualizzatore 3D interattivo del Sistema Solare basato su modelli orbitali kepleriani (parametri NASA/JPL).</b><br />
+    👉 <a href="https://fioru12.github.io/astralis/"><b>Prova subito la demo live nel browser</b></a>
   </p>
 
   <p align="center">
@@ -55,7 +57,7 @@
 ### 🚀 Quickstart
 
 > [!TIP]
-> Assicurati di avere [Node.js](https://nodejs.org/) (v18+) installato sul tuo computer.
+> Assicurati di avere [Node.js](https://nodejs.org/) (v24+) installato sul tuo computer.
 
 ```bash
 # 1. Clona il repository
