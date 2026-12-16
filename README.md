@@ -9,7 +9,7 @@
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![NASA JPL](https://img.shields.io/badge/Orbits-NASA%20JPL-0B3D91?style=for-the-badge&logo=nasa&logoColor=white)](https://ssd.jpl.nasa.gov/)
 [![Quality checks](https://github.com/Fioru12/astralis/actions/workflows/ci.yml/badge.svg)](https://github.com/Fioru12/astralis/actions/workflows/ci.yml)
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](LICENSE)
+[![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red?style=for-the-badge)](LICENSE)
 
   <p align="center">
     <b>Un visualizzatore 3D interattivo del Sistema Solare basato su modelli orbitali kepleriani (parametri NASA/JPL).</b><br />
