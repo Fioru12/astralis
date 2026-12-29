@@ -4,7 +4,7 @@ import { QUESTIONS } from './quiz.js';
 import { MISSIONS } from './missions.js';
 import { SPACE_MISSIONS } from '../core/spaceMissions.js';
 import { SPACECRAFT_PROFILES } from './travelCalc.js';
-import { EXTRASOLAR_SYSTEMS_DATA } from './systemModal.js';
+import { EXTRASOLAR_SYSTEMS_DATA } from '../data/extrasolarSystems.js';
 import { it as itDict } from '../i18n/it.js';
 import { en as enDict } from '../i18n/en.js';
 

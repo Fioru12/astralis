@@ -6,9 +6,8 @@ import { GalaxyModal } from './galaxyModal.js';
 function makeModal() {
   const modal = new GalaxyModal({ onEnterSolarSystem: vi.fn() });
   modal._buildModal = vi.fn();
-  modal._initThreeScene = vi.fn();
+  modal._initStage = vi.fn();
   modal._startAnimation = vi.fn();
-  modal._disposeThree = vi.fn();
   return modal;
 }
 

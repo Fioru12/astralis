@@ -11,14 +11,14 @@ export default defineConfig({
       // Tutti i sorgenti, anche quelli che nessun test importa (es. main.js):
       // altrimenti la percentuale sembra più alta di quella reale.
       include: ['src/**/*.js'],
-      // Pavimento verificato il 29/12/2026 (35.3/30.1/38.7/36.4). È più basso
+      // Pavimento verificato il 29/12/2026 (43.4/33.7/45.9/45.0). È più basso
       // del precedente (54) solo perché ora conta tutti i file: alzarlo
       // aggiungendo test, mai abbassarlo per far passare la CI.
       thresholds: {
-        statements: 35,
-        branches: 29,
-        functions: 38,
-        lines: 36,
+        statements: 43,
+        branches: 33,
+        functions: 45,
+        lines: 44,
       },
     },
   },

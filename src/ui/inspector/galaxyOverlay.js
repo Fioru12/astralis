@@ -1,0 +1,225 @@
+/**
+ * @file galaxyOverlay.js
+ * @description Disegno 2D della mappa galattica: segnali di Sagittarius A e del
+ * Sistema Solare, galassie satellite.
+ */
+
+import { t } from '../../i18n/index.js';
+import { L, withOverlayFrame } from './modalKit.js';
+
+/** Lato del piano della galassia rispetto al lato corto della finestra. */
+export const GALAXY_SIZE = 0.68;
+
+function drawBeacon(ctx, { x, y }, pulse, rgb, labelColor, label) {
+  ctx.save();
+  ctx.translate(x, y);
+
+  ctx.beginPath();
+  ctx.arc(0, 0, 20 * pulse, 0, Math.PI * 2);
+  ctx.fillStyle = `rgba(${rgb}, 0.38)`;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(0, 0, 11 * pulse, 0, Math.PI * 2);
+  ctx.fillStyle = `rgba(${rgb}, 0.88)`;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(0, 0, 5, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+
+  ctx.restore();
+
+  ctx.font = 'bold 13px sans-serif';
+  ctx.fillStyle = labelColor;
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.95)';
+  ctx.shadowBlur = 8;
+  ctx.fillText(label, x + 18, y + 5);
+  ctx.shadowBlur = 0;
+}
+
+function drawOrbit(ctx, { cx, cy }, sat, satDist) {
+  ctx.beginPath();
+  ctx.arc(cx, cy, satDist, 0, Math.PI * 2);
+  ctx.strokeStyle = `${sat.color}28`;
+  ctx.lineWidth = 1;
+  ctx.setLineDash([5, 7]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+function drawNebula(ctx, sat, { cosR, sinR, satScale }) {
+  sat.nebulaBlobs.forEach((blob) => {
+    const bWorldX = blob.dx * satScale * cosR - blob.dy * satScale * sinR;
+    const bWorldY = blob.dx * satScale * sinR + blob.dy * satScale * cosR;
+    const bSx = sat.screenX + bWorldX;
+    const bSy = sat.screenY - bWorldY;
+    const bRad = blob.r * satScale;
+
+    const grad = ctx.createRadialGradient(bSx, bSy, 0, bSx, bSy, bRad);
+    grad.addColorStop(0, blob.color);
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(bSx, bSy, bRad, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+function drawGlobularClusters(ctx, sat, { cosR, sinR, satScale }) {
+  sat.globularClusters?.forEach((gc) => {
+    const gcWorldX = gc.dx * satScale * cosR - gc.dy * satScale * sinR;
+    const gcWorldY = gc.dx * satScale * sinR + gc.dy * satScale * cosR;
+    const gcSx = sat.screenX + gcWorldX;
+    const gcSy = sat.screenY - gcWorldY;
+
+    const gcGrad = ctx.createRadialGradient(gcSx, gcSy, 0, gcSx, gcSy, 6 * satScale);
+    gcGrad.addColorStop(0, '#ffffff');
+    gcGrad.addColorStop(0.4, sat.color);
+    gcGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gcGrad;
+    ctx.beginPath();
+    ctx.arc(gcSx, gcSy, 6 * satScale, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+function drawStars(ctx, sat, { cosR, sinR, satScale, time }) {
+  sat.starField.forEach((star) => {
+    const stWorldX = star.dx * satScale * cosR - star.dy * satScale * sinR;
+    const stWorldY = star.dx * satScale * sinR + star.dy * satScale * cosR;
+    const stSx = sat.screenX + stWorldX;
+    const stSy = sat.screenY - stWorldY;
+
+    const tw = 0.7 + 0.3 * Math.sin(time * star.twinkleSpeed + star.twinklePhase);
+    const alpha = star.alpha * tw;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = star.color;
+
+    ctx.beginPath();
+    ctx.arc(stSx, stSy, star.size * satScale, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cross diffraction spikes on bright stars
+    if (star.size >= 2.0) {
+      ctx.strokeStyle = star.color;
+      ctx.lineWidth = 0.7 * satScale;
+      ctx.beginPath();
+      ctx.moveTo(stSx - star.size * 2.6 * satScale, stSy);
+      ctx.lineTo(stSx + star.size * 2.6 * satScale, stSy);
+      ctx.moveTo(stSx, stSy - star.size * 2.6 * satScale);
+      ctx.lineTo(stSx, stSy + star.size * 2.6 * satScale);
+      ctx.stroke();
+    }
+    ctx.restore();
+  });
+}
+
+function drawCore(ctx, sat, { pulse, satScale, isHovered }) {
+  ctx.save();
+  ctx.translate(sat.screenX, sat.screenY);
+
+  ctx.beginPath();
+  ctx.arc(0, 0, 10 * pulse * satScale, 0, Math.PI * 2);
+  ctx.fillStyle = `${sat.color}44`;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(0, 0, 5 * pulse * satScale, 0, Math.PI * 2);
+  ctx.fillStyle = `${sat.color}ee`;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(0, 0, 2.5 * satScale, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+
+  if (isHovered) {
+    ctx.beginPath();
+    ctx.arc(0, 0, 36 * satScale, 0, Math.PI * 2);
+    ctx.strokeStyle = sat.color;
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([5, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  ctx.restore();
+}
+
+function drawLabel(ctx, sat, { satScale }) {
+  ctx.save();
+  const labelX = sat.screenX + 24 * satScale;
+  const labelY = sat.screenY + 4;
+
+  ctx.font = 'bold 12px "Space Grotesk", sans-serif';
+  ctx.fillStyle = sat.color;
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.95)';
+  ctx.shadowBlur = 10;
+  ctx.fillText(L(sat.name), labelX, labelY);
+
+  ctx.font = '500 10px sans-serif';
+  ctx.fillStyle = 'rgba(238, 242, 255, 0.65)';
+  ctx.fillText(`${t('gal_cluster_label')} (${L(sat.dist)})`, labelX, labelY + 14);
+  ctx.shadowBlur = 0;
+
+  ctx.restore();
+}
+
+/**
+ * Disegna un fotogramma. Aggiorna `sagittariusPos`, `redDotPos` e `screenX`/`screenY`
+ * dei satelliti, usati poi per riconoscere cosa c'è sotto il puntatore.
+ */
+export function drawGalaxyOverlay(
+  ctx,
+  canvas,
+  { satellites, showSatellites, hoveredSat, rotationAngle, sagittariusPos, redDotPos }
+) {
+  withOverlayFrame(ctx, canvas, (frame) => {
+    const { cx, cy, time } = frame;
+    const radius = (Math.min(frame.w, frame.h) * GALAXY_SIZE) / 2;
+    const cosR = Math.cos(-rotationAngle);
+    const sinR = Math.sin(-rotationAngle);
+    // Da coordinate polari sulla galassia a pixel, seguendo la rotazione
+    const toScreen = (angle, dist) => {
+      const x = Math.cos(angle) * dist;
+      const y = Math.sin(angle) * dist;
+      return { x: cx + (x * cosR - y * sinR), y: cy - (x * sinR + y * cosR) };
+    };
+
+    Object.assign(sagittariusPos, { x: cx, y: cy });
+    Object.assign(redDotPos, toScreen(0.85, radius * 0.54));
+
+    const pulse = 1 + Math.sin(time * 0.006) * 0.28;
+    drawBeacon(
+      ctx,
+      sagittariusPos,
+      pulse,
+      '245, 158, 11',
+      '#f59e0b',
+      'SAGITTARIUS A (Centro Galattico)'
+    );
+    drawBeacon(ctx, redDotPos, pulse, '255, 34, 68', '#ff3355', 'SISTEMA SOLARE (TERRA)');
+
+    if (!showSatellites) return;
+    satellites.forEach((sat) => {
+      const satDist = radius * sat.orbitRadiusRatio;
+      const { x, y } = toScreen(sat.angle, satDist);
+      sat.screenX = x;
+      sat.screenY = y;
+
+      const isHovered = hoveredSat === sat;
+      const view = { cosR, sinR, time, pulse, isHovered, satScale: isHovered ? 1.35 : 1.0 };
+      drawOrbit(ctx, frame, sat, satDist);
+      drawNebula(ctx, sat, view);
+      drawGlobularClusters(ctx, sat, view);
+      drawStars(ctx, sat, view);
+      drawCore(ctx, sat, view);
+      drawLabel(ctx, sat, view);
+    });
+  });
+}

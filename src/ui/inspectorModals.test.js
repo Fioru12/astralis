@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import { GalaxyModal } from './galaxyModal.js';
-import { EXTRASOLAR_SYSTEMS_DATA, SystemInspectorModal } from './systemModal.js';
+import { SystemInspectorModal } from './systemModal.js';
+import { EXTRASOLAR_SYSTEMS_DATA } from '../data/extrasolarSystems.js';
 import { setLang } from '../i18n/index.js';
 
 describe('GalaxyModal data', () => {

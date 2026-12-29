@@ -27,6 +27,7 @@ src/core/galaxyGrid.js     settori e minimappa della modalità galattica
 src/data/                  dati orbitali, fisici e cataloghi locali (IT + EN)
 src/i18n/                  dizionari italiano/inglese
 src/ui/                    pannelli e strumenti interattivi
+src/ui/inspector/          testi, disegno e scene di systemModal.js e galaxyModal.js
 src/utils/                 Keplero, texture, dispose GPU, sanitizzazione e accessibilità
 assets/textures/           sorgenti JPG/PNG e WebP ottimizzati (~1,95 MB in dist)
 public/                    manifest, service worker, milky_way WebP (JPG come fallback)
