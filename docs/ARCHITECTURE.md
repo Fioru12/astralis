@@ -1,6 +1,6 @@
 # ASTRALIS — Architettura tecnica
 
-Documento aggiornato ad agosto 2026. Descrive il codice realmente presente nel repository.
+Documento aggiornato ad dicembre 2026. Descrive il codice realmente presente nel repository.
 
 ## Stack
 
@@ -16,7 +16,20 @@ Documento aggiornato ad agosto 2026. Descrive il codice realmente presente nel r
 index.html                  shell dell'interfaccia
 style.css                  indice ordinato degli stili
 src/styles/                stili divisi per pannello (l’ordine nell’indice conta)
-src/main.js                composizione della scena e render loop (~1835 righe)
+src/main.js                composizione: crea i moduli, li collega e fa girare il render loop
+src/types.d.ts             tipi d'appoggio per `npm run typecheck`
+src/core/appState.js       stato condiviso: tempo simulato, corpo scelto, vista attiva
+src/core/sunScene.js       Sole, corona, bagliori e luci
+src/core/galaxyViews.js    mappa galattica, Bolla Locale, volo verso una stella
+src/core/scaleMode.js      passaggio scala didattica / reale
+src/core/sceneDetail.js    qualità grafica e oggetti visibili in base alla distanza
+src/core/starSelection.js  selezione delle stelle con il mouse
+src/core/initialUrlState.js parametri dell'indirizzo applicati all'avvio
+src/bodies/updateBodies.js posizione, bagliori e shader dei corpi a ogni fotogramma
+src/ui/controlPanel.js     pulsanti del pannello principale
+src/ui/keyboardShortcuts.js scorciatoie da tastiera
+src/ui/settingsEffects.js  effetti delle impostazioni sulla scena
+src/ui/debugGui.js         pannello avanzato (Shift+D)
 src/bodies/planetBuilder.js pianeti, lune, asteroidi e fasce (estratto da main.js)
 src/ui/lazyFeatures.js     pannelli secondari caricati pigramente (estratto da main.js)
 src/ui/commandActions.js   azioni della command palette (estratto da main.js)
@@ -80,6 +93,7 @@ I controlli obbligatori sono:
 
 ```bash
 npm run lint
+npm run typecheck
 npm test -- --run
 npm run build
 npm run test:e2e
@@ -101,11 +115,13 @@ dalla build).
 
 ## Debito tecnico residuo
 
-- `src/main.js` (~1835 righe, da 2373) resta il punto di composizione: toggle lazy
-  (`ui/lazyFeatures.js`), azioni palette (`ui/commandActions.js`), salti temporali
-  (`core/timeControls.js`), navigazione camera (`core/navigation.js`) e costruzione
-  di pianeti/lune/asteroidi (`bodies/planetBuilder.js`, con test headless sui dati
-  reali) sono estratti e testati; render loop e orchestrazione restano centralizzati.
+- `src/main.js` (~780 righe, da 2373) crea i moduli, li collega e contiene il render
+  loop. Lo stato condiviso sta in `core/appState.js`; tastiera, pulsanti, impostazioni,
+  viste e luci sono moduli a sé. Resta lì la costruzione dei cataloghi, che è solo
+  una sequenza di chiamate.
+- Tipi: `npm run typecheck` controlla tutto `src` con regole tolleranti (`strict`
+  spento). Trova percorsi, nomi e argomenti sbagliati; i tipi si possono stringere
+  un modulo alla volta con commenti JSDoc.
 - Interfaccia completamente bilingue IT/EN: 106+ corpi di `celestialData.js`
   (`labelEn`, `descEn`, `periodEn`, `scopertaEn`), quiz, missioni gamificate e
   spaziali, veicoli travelCalc, ispettore sistemi, modale galattico, factsheet,

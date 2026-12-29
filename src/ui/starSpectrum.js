@@ -135,7 +135,7 @@ export function drawBlackbodyCurve(canvas, tempK, showVisible = true) {
 
 /**
  * Costruisce le righe HTML con i dati fisici della stella.
- * @param {object} s - record da STELLAR_DATA
+ * @param {Record<string, any>} s - record da STELLAR_DATA
  */
 export function stellarInfoRows(s) {
   const cell = (label, value) =>

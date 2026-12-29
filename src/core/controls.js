@@ -5,7 +5,6 @@
 
 import * as THREE from 'three';
 import { enterFly, exitFly } from './camera.js';
-import { highlightInventory } from '../ui/inventory.js';
 
 /** Il raycaster ignora la visibilità: esclude i corpi nascosti (loro o un antenato). */
 function isPickable(hit) {
@@ -144,8 +143,7 @@ export function setupControls(
       allBodies,
       ui,
       renderer,
-      selectBody,
-      highlightInventory
+      selectBody
     );
   });
 
@@ -332,8 +330,7 @@ export function setupControls(
       allBodies,
       ui,
       renderer,
-      selectBody,
-      highlightInventory
+      selectBody
     );
   });
 

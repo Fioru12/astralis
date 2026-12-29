@@ -7,7 +7,7 @@
 const PLANET_MARGIN = 26; // pianeta con alone, oltre la sua orbita
 const MIN_SCALE = 0.25;
 
-/** @param {{ w: number, top: number, bottom: number }} space `top` e `bottom`: bordi dei pannelli. */
+/** `top` e `bottom` sono i bordi dei pannelli, in pixel. */
 export function systemLayout(system, { w, top, bottom }) {
   const outer = Math.max(system.habitableZone.outer, ...system.exoplanets.map((e) => e.dist));
   const available = Math.min(w, bottom - top) / 2 - PLANET_MARGIN;

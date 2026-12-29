@@ -4,7 +4,7 @@
  */
 export function installCanvas2DStub() {
   const gradient = () => ({ addColorStop() {} });
-  HTMLCanvasElement.prototype.getContext = function (type) {
+  /** @type {any} */ (HTMLCanvasElement.prototype).getContext = function (type) {
     if (type !== '2d') return null;
     return {
       canvas: this,

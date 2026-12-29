@@ -359,8 +359,6 @@ export class MissionsSystem {
   /**
    * Aggiorna il progresso di una missione quando un corpo celeste viene visitato
    * @param {string} bodyKey - Chiave del corpo celeste visitato
-   * @param {Function} selectBodyFn - Funzione per selezionare un corpo celeste
-   * @param {Function} jumpToDateFn - Funzione per saltare a una data
    */
   onBodyVisited(bodyKey) {
     MISSIONS.forEach((mission) => {

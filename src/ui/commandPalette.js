@@ -252,7 +252,7 @@ export class CommandPalette {
       items = items
         .map((it) => ({
           ...it,
-          _score: Math.max(score(q, it.label), it.keywords ? score(q, it.keywords) : 0),
+          _score: Math.max(score(q, it.label), 'keywords' in it ? score(q, it.keywords) : 0),
         }))
         .filter((it) => it._score > 0)
         .sort((a, b) => b._score - a._score)

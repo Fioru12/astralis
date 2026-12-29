@@ -126,7 +126,8 @@ export function setupGlobalSearch(allBodies, selectBody, zoomToBody) {
 
   // Close results when clicking outside
   document.addEventListener('click', (e) => {
-    if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+    const target = /** @type {Node} */ (e.target);
+    if (!searchInput.contains(target) && !searchResults.contains(target)) {
       searchResults.style.display = 'none';
       searchInput.setAttribute('aria-expanded', 'false');
     }

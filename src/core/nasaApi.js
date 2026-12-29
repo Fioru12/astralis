@@ -65,11 +65,11 @@ export const NASA = {
         diameter: typeof diam === 'number' ? diam.toFixed(2) + ' km' : 'N/A',
         velocity:
           typeof velData === 'string' || typeof velData === 'number'
-            ? Math.round(parseFloat(velData)) + ' km/h'
+            ? Math.round(parseFloat(String(velData))) + ' km/h'
             : 'N/A',
         miss:
           typeof missData === 'string' || typeof missData === 'number'
-            ? parseFloat(missData).toFixed(1) + ' LD'
+            ? parseFloat(String(missData)).toFixed(1) + ' LD'
             : 'N/A',
         hazardous: !!n.is_potentially_hazardous_asteroid,
       };

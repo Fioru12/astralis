@@ -65,3 +65,27 @@ export function highlightInventory(invList, key) {
     item.classList.toggle('active', item.dataset.key === key);
   });
 }
+
+/** Collega pulsanti e ricerca dell'inventario; restituisce la funzione che lo apre o chiude. */
+export function setupInventoryPanel(ui) {
+  function toggleInventory() {
+    if (!ui.invPanel) return;
+    const open = ui.invPanel.style.opacity === '1';
+    if (open) {
+      ui.invPanel.style.opacity = '0';
+      ui.invPanel.style.pointerEvents = 'none';
+      ui.invPanel.style.transform = 'translateY(-50%) translateX(100%)';
+    } else {
+      ui.invPanel.style.opacity = '1';
+      ui.invPanel.style.pointerEvents = 'auto';
+      ui.invPanel.style.transform = 'translateY(-50%) translateX(0)';
+    }
+  }
+  if (ui.invToggle) ui.invToggle.onclick = () => toggleInventory();
+  const invCloseBtn = document.getElementById('inventoryClose');
+  if (invCloseBtn) invCloseBtn.onclick = () => toggleInventory();
+  if (ui.invSearch)
+    ui.invSearch.addEventListener('input', () => filterInventory(ui.invList, ui.invSearch.value));
+
+  return toggleInventory;
+}

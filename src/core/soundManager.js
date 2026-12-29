@@ -133,7 +133,7 @@ export class SoundManager {
    * Aggiorna il Panning 8D e modula la musica generativa in tempo reale
    * @param {number} timeMs - Performance timestamp
    * @param {number} dist - Distanza della telecamera al corpo celeste
-   * @param {object} body - Corpo celeste target (per classe spettrale)
+   * @param {any} body - Corpo celeste target (per classe spettrale)
    */
   update8DAudio(timeMs = 0, dist = 1000, body = null) {
     if (!this.enabled || !this.ambient8D || !this.ctx) return;

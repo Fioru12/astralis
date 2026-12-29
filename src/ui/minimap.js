@@ -120,6 +120,7 @@ export class Minimap {
 
   /**
    * Render loop called on each animation frame.
+   * @param {{ allBodies?: any[], camera?: any, cameraSystem?: any, selectedBody?: any, isGalaxyMode?: boolean }} [view]
    */
   render({ allBodies = [], camera, cameraSystem, selectedBody = null, isGalaxyMode = false } = {}) {
     if (!this.visible || this.collapsed || !this.ctx || !this.canvas) return;

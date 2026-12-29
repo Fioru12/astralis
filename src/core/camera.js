@@ -268,3 +268,12 @@ export function updateCamera(cam, camera, dt, keys) {
       cam.isTransitioning = false;
   }
 }
+
+/** Riporta la camera alla vista generale del Sistema Solare. */
+export function resetOverview(CAM) {
+  CAM.tRadius = 900;
+  CAM.tTheta = 0.9;
+  CAM.tPhi = 1.05;
+  CAM.tPivot.set(0, 0, 0);
+  CAM.followBody = null;
+}

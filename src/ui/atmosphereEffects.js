@@ -352,7 +352,6 @@ export function addAtmosphereEffects(body, planetKey) {
 /**
  * Aggiorna gli effetti atmosferici
  * @param {Object} body - Corpo celeste
- * @param {number} dt - Delta time
  */
 export function updateAtmosphereEffects(body) {
   const time = performance.now() / 1000;

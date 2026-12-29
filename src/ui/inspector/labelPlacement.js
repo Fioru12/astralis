@@ -27,6 +27,10 @@ const overlapArea = (a, b) =>
  * Prima posizione libera fra destra, sinistra, sopra, sotto e gli angoli; altrimenti
  * la meno coperta. `below` è lo spazio per eventuali righe sotto la prima, `bounds`
  * i limiti orizzontali entro cui far scorrere le scritte sopra e sotto.
+ * @param {{ x: number, y: number }} anchor
+ * @param {number} width
+ * @param {any[]} obstacles
+ * @param {{ gapX?: number, gapY?: number, below?: number, bounds?: any }} [options]
  */
 export function placeLabel(
   { x, y },

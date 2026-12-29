@@ -69,7 +69,7 @@ export function scaleFacts(body) {
 const DURATION = 1.6; // secondi
 
 export class RealScale {
-  /** @param {{allBodies: object[], onChange?: (active: boolean) => void}} options */
+  /** @param {{allBodies: any[], onChange?: (active: boolean) => void}} options */
   constructor({ allBodies, onChange = () => {} }) {
     this.allBodies = allBodies;
     this.onChange = onChange;

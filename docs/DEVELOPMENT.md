@@ -14,6 +14,7 @@ npm run serve-dist
 
 # Code quality checks
 npm run lint         # Check code for errors
+npm run typecheck    # Check names, imports and arguments
 npm run lint:fix     # Auto-fix linting errors (if available)
 npm run format       # Auto-format code
 

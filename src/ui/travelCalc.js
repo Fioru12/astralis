@@ -257,9 +257,6 @@ export class TravelCalc {
   }
 
   open(targetBody = null, originBody = null) {
-    if (this.allBodies.length === 0 && window.__allBodies) {
-      this.allBodies = window.__allBodies;
-    }
     if (targetBody) {
       this.targetKey = targetBody.key || targetBody.id || 'Mars';
     }

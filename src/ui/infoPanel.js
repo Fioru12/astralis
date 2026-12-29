@@ -267,7 +267,7 @@ function renderStarPanel(
     });
   }
 
-  const canvas = document.getElementById('starSpectrum');
+  const canvas = /** @type {HTMLCanvasElement | null} */ (document.getElementById('starSpectrum'));
   const chk = document.getElementById('showVisibleChk');
   const redraw = () => {
     if (canvas) drawBlackbodyCurve(canvas, s.t, chk ? chk.checked : true);

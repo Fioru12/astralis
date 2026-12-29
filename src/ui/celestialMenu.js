@@ -142,8 +142,7 @@ export function setupMenuUI(
   }
   if (ui.showHyperlanes) {
     ui.showHyperlanes.addEventListener('change', (e) => {
-      const group = hyperlaneGroup || window.hyperlaneGroup;
-      if (group) group.visible = e.target.checked;
+      if (hyperlaneGroup) hyperlaneGroup.visible = e.target.checked;
     });
   }
 }
