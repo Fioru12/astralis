@@ -153,3 +153,13 @@ test('cerca in inglese e mostra la scheda localizzata', async ({ page }) => {
   await expect(infoPanel).toHaveClass(/visible/);
   await expect(infoPanel.getByRole('heading')).toContainText('Earth');
 });
+
+test('cambia lingua dopo aver chiuso le scorciatoie senza bloccare la pagina', async ({ page }) => {
+  await page.keyboard.press('h');
+  await expect(page.locator('#shortcutsPanel')).toBeVisible();
+  await page.keyboard.press('h');
+  await expect(page.locator('#shortcutsPanel')).toHaveCount(0);
+  await page.keyboard.press('l');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('#shortcutsPanel')).toHaveCount(0);
+});

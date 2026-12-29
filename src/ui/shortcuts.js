@@ -8,13 +8,11 @@ const SHORTCUTS = [
     section: 'shortcuts_general',
     items: [
       { key: 'Space / K', desc: 'shortcut_pause' },
-      { key: 'R', desc: 'shortcut_reset_cam' },
-      { key: 'N', desc: 'shortcut_now' },
       { key: 'H', desc: 'shortcut_help' },
       { key: 'P', desc: 'shortcut_settings' },
       { key: 'Ctrl+K', desc: 'shortcut_command' },
       { key: 'V', desc: 'shortcut_presets' },
-      { key: 'TAB', desc: 'shortcut_inv' },
+      { key: 'J', desc: 'shortcut_inv' },
       { key: 'T', desc: 'shortcut_theme' },
       { key: 'L', desc: 'shortcut_lang' },
       { key: 'M', desc: 'shortcut_minimap' },
@@ -27,6 +25,9 @@ const SHORTCUTS = [
       { key: 'Mouse Drag', desc: 'shortcut_rotate' },
       { key: 'Scroll', desc: 'shortcut_zoom' },
       { key: 'Shift + Drag', desc: 'shortcut_pan' },
+      { key: '1', desc: 'shortcut_orbit' },
+      { key: '2', desc: 'shortcut_follow' },
+      { key: '3 / F', desc: 'shortcut_fly' },
       { key: 'Double Click', desc: 'shortcut_double_click' },
       { key: 'WASD / Arrows', desc: 'shortcut_wasd' },
     ],
@@ -34,9 +35,24 @@ const SHORTCUTS = [
   {
     section: 'shortcuts_time',
     items: [
+      { key: 'R', desc: 'shortcut_now' },
       { key: '[', desc: 'shortcut_year_back' },
       { key: ']', desc: 'shortcut_year_fwd' },
       { key: 'Shift+[/]', desc: 'shortcut_decade' },
+    ],
+  },
+  {
+    section: 'shortcuts_tools',
+    items: [
+      { key: 'O', desc: 'shortcut_observatory' },
+      { key: 'G', desc: 'shortcut_gravity' },
+      { key: 'C', desc: 'shortcut_compare' },
+      { key: 'Q', desc: 'shortcut_quiz' },
+      { key: 'X', desc: 'shortcut_achievements' },
+      { key: 'N', desc: 'shortcut_news' },
+      { key: 'B', desc: 'shortcut_bookmarks' },
+      { key: 'Ctrl+S', desc: 'shortcut_save_view' },
+      { key: 'I', desc: 'shortcut_credits' },
     ],
   },
 ];
@@ -54,9 +70,16 @@ export class ShortcutsPanel {
   }
 
   show() {
-    if (this.panel) return;
+    if (this.isOpen) return;
     this._build();
+    this.unsub = onLangChange(() => {
+      this._build();
+      this.panel.style.opacity = '1';
+      this.panel.style.transform = 'translate(-50%, -50%) scale(1)';
+    });
+    const panel = this.panel;
     requestAnimationFrame(() => {
+      if (this.panel !== panel || !this.isOpen) return;
       this.panel.style.opacity = '1';
       this.panel.style.transform = 'translate(-50%, -50%) scale(1)';
     });
@@ -67,14 +90,17 @@ export class ShortcutsPanel {
     if (!this.panel) return;
     this.panel.style.opacity = '0';
     this.panel.style.transform = 'translate(-50%, -50%) scale(0.95)';
-    setTimeout(() => {
-      this.panel?.remove();
-      this.panel = null;
-    }, 250);
+    const panel = this.panel;
+    this.panel = null;
+    setTimeout(() => panel.remove(), 250);
     this.isOpen = false;
+    // Senza questo, a pannello chiuso il cambio lingua lo ricostruirebbe.
+    this.unsub?.();
+    this.unsub = null;
   }
 
   _build() {
+    this.panel?.remove();
     this.panel = document.createElement('div');
     this.panel.id = 'shortcutsPanel';
     Object.assign(this.panel.style, {
@@ -132,18 +158,12 @@ export class ShortcutsPanel {
       </div>
       ${sections}
       <div style="text-align:center;margin-top:14px;font-size:11px;color:rgba(228,234,248,0.4);">
-        Press <kbd style="background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;">H</kbd> to close
+        ${t('shortcuts_close', { key: `<kbd style="background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;">H</kbd>` })}
       </div>
     `;
 
     document.body.appendChild(this.panel);
     this.panel.querySelector('#scClose').addEventListener('click', () => this.hide());
-
-    this.unsub = onLangChange(() => {
-      this._build();
-      this.panel.style.opacity = '1';
-      this.panel.style.transform = 'translate(-50%, -50%) scale(1)';
-    });
   }
 }
 

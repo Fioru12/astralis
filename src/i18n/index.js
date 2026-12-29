@@ -30,7 +30,8 @@ export function setLang(lang) {
   currentLang = lang;
   localStorage.setItem(STORAGE_KEY, lang);
   document.documentElement.lang = lang;
-  listeners.forEach((fn) => fn(lang));
+  // Copia: chi si registra durante l'avviso non deve prolungare il ciclo all'infinito.
+  [...listeners].forEach((fn) => fn(lang));
 }
 
 export function t(key, params) {
@@ -69,6 +70,7 @@ export function onLangChange(fn) {
   return () => listeners.delete(fn);
 }
 
+/** @param {ParentNode} [root] */
 export function applyI18nToDOM(root = document) {
   root.querySelectorAll('[data-i18n]').forEach((el) => {
     el.textContent = t(el.getAttribute('data-i18n'));
