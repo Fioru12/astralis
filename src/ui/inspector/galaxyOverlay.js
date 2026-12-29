@@ -5,12 +5,37 @@
  */
 
 import { t } from '../../i18n/index.js';
+import { placeLabel, textBox } from './labelPlacement.js';
 import { L, withOverlayFrame } from './modalKit.js';
 
 /** Lato del piano della galassia rispetto al lato corto della finestra. */
 export const GALAXY_SIZE = 0.68;
 
-function drawBeacon(ctx, { x, y }, pulse, rgb, labelColor, label) {
+const BEACON_FONT = 'bold 13px sans-serif';
+const SATELLITE_FONT = 'bold 12px "Space Grotesk", sans-serif';
+const SATELLITE_NOTE_FONT = '500 10px sans-serif';
+
+const satelliteNote = (sat) => `${t('gal_cluster_label')} (${L(sat.dist)})`;
+
+function textWidth(ctx, font, text) {
+  ctx.font = font;
+  return ctx.measureText(text).width;
+}
+
+/** Spazio occupato da un satellite: ammasso di stelle e le due righe di testo. */
+function satelliteBoxes(ctx, sat) {
+  const { screenX: x, screenY: y } = sat;
+  const width = Math.max(
+    textWidth(ctx, SATELLITE_FONT, L(sat.name)),
+    textWidth(ctx, SATELLITE_NOTE_FONT, satelliteNote(sat))
+  );
+  return [
+    { left: x - 36, top: y - 36, right: x + 36, bottom: y + 36 },
+    { left: x + 24, top: y - 8, right: x + 24 + width, bottom: y + 22 },
+  ];
+}
+
+function drawBeacon(ctx, { x, y }, pulse, rgb, labelColor, label, labelAt) {
   ctx.save();
   ctx.translate(x, y);
 
@@ -31,11 +56,11 @@ function drawBeacon(ctx, { x, y }, pulse, rgb, labelColor, label) {
 
   ctx.restore();
 
-  ctx.font = 'bold 13px sans-serif';
+  ctx.font = BEACON_FONT;
   ctx.fillStyle = labelColor;
   ctx.shadowColor = 'rgba(0, 0, 0, 0.95)';
   ctx.shadowBlur = 8;
-  ctx.fillText(label, x + 18, y + 5);
+  ctx.fillText(label, labelAt.x, labelAt.y);
   ctx.shadowBlur = 0;
 }
 
@@ -156,15 +181,15 @@ function drawLabel(ctx, sat, { satScale }) {
   const labelX = sat.screenX + 24 * satScale;
   const labelY = sat.screenY + 4;
 
-  ctx.font = 'bold 12px "Space Grotesk", sans-serif';
+  ctx.font = SATELLITE_FONT;
   ctx.fillStyle = sat.color;
   ctx.shadowColor = 'rgba(0, 0, 0, 0.95)';
   ctx.shadowBlur = 10;
   ctx.fillText(L(sat.name), labelX, labelY);
 
-  ctx.font = '500 10px sans-serif';
+  ctx.font = SATELLITE_NOTE_FONT;
   ctx.fillStyle = 'rgba(238, 242, 255, 0.65)';
-  ctx.fillText(`${t('gal_cluster_label')} (${L(sat.dist)})`, labelX, labelY + 14);
+  ctx.fillText(satelliteNote(sat), labelX, labelY + 14);
   ctx.shadowBlur = 0;
 
   ctx.restore();
@@ -194,20 +219,30 @@ export function drawGalaxyOverlay(
     Object.assign(sagittariusPos, { x: cx, y: cy });
     Object.assign(redDotPos, toScreen(0.85, radius * 0.54));
 
-    const pulse = 1 + Math.sin(time * 0.006) * 0.28;
-    drawBeacon(ctx, sagittariusPos, pulse, '245, 158, 11', '#f59e0b', t('gal_label_sgr'));
-    drawBeacon(ctx, redDotPos, pulse, '255, 34, 68', '#ff3355', t('gal_label_solar'));
-
-    if (!showSatellites) return;
-    satellites.forEach((sat) => {
-      const satDist = radius * sat.orbitRadiusRatio;
-      const { x, y } = toScreen(sat.angle, satDist);
+    const visible = showSatellites ? satellites : [];
+    for (const sat of visible) {
+      const { x, y } = toScreen(sat.angle, radius * sat.orbitRadiusRatio);
       sat.screenX = x;
       sat.screenY = y;
+    }
 
+    const pulse = 1 + Math.sin(time * 0.006) * 0.28;
+    const centerLabel = t('gal_label_sgr');
+    const centerLabelAt = { x: cx + 18, y: cy + 5 };
+    drawBeacon(ctx, sagittariusPos, pulse, '245, 158, 11', '#f59e0b', centerLabel, centerLabelAt);
+
+    const solarLabel = t('gal_label_solar');
+    const solarLabelAt = placeLabel(redDotPos, textWidth(ctx, BEACON_FONT, solarLabel), [
+      { left: cx - 26, top: cy - 26, right: cx + 26, bottom: cy + 26 },
+      textBox(centerLabelAt.x, centerLabelAt.y, textWidth(ctx, BEACON_FONT, centerLabel)),
+      ...visible.flatMap((sat) => satelliteBoxes(ctx, sat)),
+    ]);
+    drawBeacon(ctx, redDotPos, pulse, '255, 34, 68', '#ff3355', solarLabel, solarLabelAt);
+
+    visible.forEach((sat) => {
       const isHovered = hoveredSat === sat;
       const view = { cosR, sinR, time, pulse, isHovered, satScale: isHovered ? 1.35 : 1.0 };
-      drawOrbit(ctx, frame, sat, satDist);
+      drawOrbit(ctx, frame, sat, radius * sat.orbitRadiusRatio);
       drawNebula(ctx, sat, view);
       drawGlobularClusters(ctx, sat, view);
       drawStars(ctx, sat, view);
