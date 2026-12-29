@@ -118,7 +118,7 @@ dalla build).
 
 ## Debito tecnico residuo
 
-- `src/main.js` (~650 righe, da 2373) crea i moduli, li collega e contiene il render
+- `src/main.js` (~690 righe, da 2373) crea i moduli, li collega e contiene il render
   loop. Lo stato condiviso sta in `core/appState.js`; scena, cataloghi, tastiera,
   pulsanti, impostazioni, viste e luci sono moduli a sé.
 - Tipi: `npm run typecheck` controlla tutto `src` con regole tolleranti (`strict`
