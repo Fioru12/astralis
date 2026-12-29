@@ -1,0 +1,89 @@
+/* ══════════════════════════════════════════════════════════════════
+   HYPERSPACE WARP JUMP CINEMATIC OVERLAY
+   ══════════════════════════════════════════════════════════════════ */
+#warpFlashOverlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+  opacity: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(220, 250, 255, 0.95) 0%,
+    rgba(91, 196, 207, 0.75) 25%,
+    rgba(167, 139, 250, 0.5) 55%,
+    rgba(6, 10, 24, 0.95) 85%,
+    #030611 100%
+  );
+  transform: scale(1);
+  transition: opacity 0.25s ease;
+}
+
+#warpFlashOverlay.warp-flash-active {
+  animation: warpFlashAnim 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes warpFlashAnim {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: blur(0px) brightness(1);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.08);
+    filter: blur(14px) brightness(2.4);
+  }
+  65% {
+    opacity: 0.85;
+    transform: scale(1);
+    filter: blur(8px) brightness(1.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+    filter: blur(0px) brightness(1);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   ENHANCED UI NEON GLOWS & SCIENTIFIC TABLES
+   ══════════════════════════════════════════════════════════════════ */
+.comparison-table-wrap table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+}
+
+.comparison-table-wrap tr {
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.comparison-table-wrap tbody tr:hover {
+  background: rgba(91, 196, 207, 0.08);
+  transform: scale(1.008);
+}
+
+.comparison-table-wrap th {
+  border-bottom: 1px solid rgba(91, 196, 207, 0.25);
+}
+
+.comparison-table-wrap td {
+  padding: 12px 14px;
+}
+
+/* Micro-neon glow on interactive elements */
+button:not(:disabled):hover {
+  box-shadow: 0 0 14px rgba(91, 196, 207, 0.25);
+}
+
+.tab-btn:hover {
+  box-shadow: 0 0 16px rgba(91, 196, 207, 0.3);
+}
+
+.icon-btn:hover {
+  box-shadow: 0 0 16px rgba(91, 196, 207, 0.35);
+  transform: scale(1.08);
+}

@@ -14,7 +14,8 @@ Documento aggiornato ad agosto 2026. Descrive il codice realmente presente nel r
 
 ```text
 index.html                  shell dell'interfaccia
-style.css                  tema, pannelli e responsive
+style.css                  indice ordinato degli stili
+src/styles/                stili divisi per pannello (l’ordine nell’indice conta)
 src/main.js                composizione della scena e render loop (~1835 righe)
 src/bodies/planetBuilder.js pianeti, lune, asteroidi e fasce (estratto da main.js)
 src/ui/lazyFeatures.js     pannelli secondari caricati pigramente (estratto da main.js)

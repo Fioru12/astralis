@@ -1,0 +1,52 @@
+/* ════════════════════════════════════════════
+   CAMERA BADGE
+════════════════════════════════════════════ */
+#camBadge {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--glass);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 18px;
+  color: var(--text);
+  font-size: 12.5px;
+  z-index: 100;
+  pointer-events: none;
+  box-shadow: var(--shadow-sm);
+}
+#camModeLabel {
+  color: var(--accent);
+  font-weight: 700;
+}
+.cam-keys {
+  color: var(--text-faint);
+  font-size: 11px;
+}
+
+/* ════════════════════════════════════════════
+   MODE HINT
+════════════════════════════════════════════ */
+#modeHint {
+  position: fixed;
+  bottom: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 20px;
+  color: var(--text);
+  font-size: 12px;
+  z-index: 101;
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}

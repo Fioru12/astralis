@@ -1,0 +1,224 @@
+/* ════════════════════════════════════════════
+   HUD "NAVIGATION COMPUTER" (tema opzionale)
+   Ispirato a Project Hail Mary / GAIA star map.
+   Attivato via data-hud="nav" sul root.
+   ════════════════════════════════════════════ */
+[data-hud='nav'] {
+  --nav-fg: #cfe3f0;
+  --nav-dim: #5d7689;
+  --nav-red: #e2402c;
+  --nav-mono: 'JetBrains Mono', 'SF Mono', Consolas, ui-monospace, monospace;
+}
+
+/* — Etichette: monospace, MAIUSCOLO, piatte, con puntino marcatore — */
+[data-hud='nav'] .label {
+  background: transparent;
+  backdrop-filter: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 2px 3px;
+  font-family: var(--nav-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--nav-fg);
+  text-shadow:
+    0 0 6px rgba(0, 0, 0, 0.95),
+    0 0 2px rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+[data-hud='nav'] .label::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 5px currentColor;
+  flex-shrink: 0;
+}
+[data-hud='nav'] .label:hover,
+[data-hud='nav'] .label.highlighted {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--nav-red);
+  text-shadow:
+    0 0 8px rgba(226, 64, 44, 0.55),
+    0 0 2px rgba(0, 0, 0, 0.95);
+}
+
+/* — Bottoni: pillole outline, monospace, con puntino indicatore — */
+[data-hud='nav'] #ui button,
+[data-hud='nav'] #ui .tab-btn {
+  background: transparent;
+  border: 1px solid var(--nav-dim);
+  border-radius: 3px;
+  color: var(--nav-fg);
+  font-family: var(--nav-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  box-shadow: none;
+  transform: none;
+}
+/* Riusa lo ::before (era gradiente) come puntino indicatore inline */
+[data-hud='nav'] #ui button::before,
+[data-hud='nav'] #ui .tab-btn::before {
+  content: '◦';
+  position: static;
+  inset: auto;
+  background: none;
+  opacity: 0.65;
+  margin-right: 3px;
+  font-size: 11px;
+  line-height: 1;
+}
+/* Disattiva il glow radiale del mouse */
+[data-hud='nav'] #ui button::after {
+  display: none;
+}
+[data-hud='nav'] #ui button:hover,
+[data-hud='nav'] #ui .tab-btn:hover {
+  background: rgba(207, 227, 240, 0.06);
+  border-color: var(--nav-fg);
+  color: var(--nav-fg);
+  transform: none;
+}
+[data-hud='nav'] #ui button:hover::before,
+[data-hud='nav'] #ui .tab-btn:hover::before {
+  opacity: 1;
+}
+/* Stato attivo = bordo rosso segnale (come "PETROVA") */
+[data-hud='nav'] #ui .tab-btn.active {
+  background: transparent;
+  color: var(--nav-red);
+  border-color: var(--nav-red);
+  box-shadow: 0 0 12px rgba(226, 64, 44, 0.22);
+  transform: none;
+}
+[data-hud='nav'] #ui .tab-btn.active::before {
+  opacity: 1;
+}
+
+/* — Colori: pannelli piatti stile strumento — */
+[data-hud='nav'] #ui,
+[data-hud='nav'] #infoPanel,
+[data-hud='nav'] .celestial-menu,
+[data-hud='nav'] .galaxy-guide,
+[data-hud='nav'] .search-input,
+[data-hud='nav'] #inventoryPanel,
+[data-hud='nav'] .travel-calc {
+  background: rgba(5, 7, 10, 0.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--nav-dim);
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 1px rgba(5, 7, 10, 0.6),
+    0 12px 40px rgba(0, 0, 0, 0.6);
+  color: var(--nav-fg);
+  font-family: var(--nav-mono);
+}
+[data-hud='nav'] .tc-header h3,
+[data-hud='nav'] .tc-row > strong,
+[data-hud='nav'] .tc-accel-head strong {
+  -webkit-text-fill-color: var(--nav-fg);
+  color: var(--nav-fg);
+  background: none;
+}
+[data-hud='nav'] .tc-row > strong {
+  color: var(--nav-fg);
+}
+[data-hud='nav'] .tc-header {
+  border-bottom-color: var(--nav-dim);
+}
+[data-hud='nav'] .tc-close {
+  border-color: var(--nav-red) !important;
+  color: var(--nav-red);
+  background: transparent;
+}
+[data-hud='nav'] .pill,
+[data-hud='nav'] .cam-mode-pill {
+  font-family: var(--nav-mono);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  font-size: 10px;
+  color: var(--nav-dim);
+  border-color: var(--nav-dim);
+  background: transparent;
+}
+[data-hud='nav'] .title {
+  font-family: var(--nav-mono);
+  letter-spacing: 3px;
+}
+[data-hud='nav'] .search-input {
+  border-radius: 3px;
+}
+[data-hud='nav'] .search-input::placeholder {
+  color: var(--nav-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 11px;
+}
+
+/* — Informazioni: readout tabellare da computer di bordo — */
+[data-hud='nav'] .info-header h2,
+[data-hud='nav'] .menu-header h3,
+[data-hud='nav'] .guide-header h3 {
+  font-family: var(--nav-mono);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.92rem;
+  -webkit-text-fill-color: var(--nav-fg);
+  color: var(--nav-fg);
+  background: none;
+}
+[data-hud='nav'] .info-header,
+[data-hud='nav'] .menu-header,
+[data-hud='nav'] .guide-header {
+  border-bottom: 1px solid var(--nav-dim);
+}
+[data-hud='nav'] #infoBody {
+  font-family: var(--nav-mono);
+}
+[data-hud='nav'] .info-row {
+  border-bottom: 1px dotted rgba(93, 118, 137, 0.3);
+  padding: 7px 0;
+}
+[data-hud='nav'] .info-row > span {
+  color: var(--nav-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 10px;
+}
+[data-hud='nav'] .info-row > strong {
+  color: var(--nav-fg);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+[data-hud='nav'] .info-desc {
+  background: rgba(93, 118, 137, 0.08);
+  border-left: 2px solid var(--nav-red);
+  border-radius: 0;
+  color: var(--nav-fg);
+  font-family: var(--nav-mono);
+  font-size: 11px;
+}
+[data-hud='nav'] #infoClose,
+[data-hud='nav'] #menuClose,
+[data-hud='nav'] #guideClose {
+  background: transparent;
+  border: 1px solid var(--nav-red) !important;
+  border-radius: 3px;
+  color: var(--nav-red);
+}
+[data-hud='nav'] #infoBody::-webkit-scrollbar-thumb,
+[data-hud='nav'] .menu-content::-webkit-scrollbar-thumb,
+[data-hud='nav'] .guide-content::-webkit-scrollbar-thumb {
+  background: var(--nav-dim);
+}

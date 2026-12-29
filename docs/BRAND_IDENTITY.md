@@ -92,7 +92,7 @@ Per cambiare il brand:
 
 1. Modifica `BRAND` constant in `src/core/brand.js`
 2. Sostituisci `public/astralis-logo.svg`
-3. Aggiorna colori in `style.css` (variabili CSS)
+3. Aggiorna colori in `src/styles/base.css` (variabili CSS)
 4. Aggiorna fonts in `index.html` Google Fonts link
 
 ## Note di Design

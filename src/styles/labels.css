@@ -1,0 +1,45 @@
+/* ════════════════════════════════════════════
+   CELESTIAL LABELS (On-screen body names)
+   ════════════════════════════════════════════ */
+.label {
+  position: absolute;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+  z-index: 10;
+  background: rgba(8, 10, 20, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 4px 8px;
+  color: var(--text);
+  animation: labelFadeIn 0.3s ease-out;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.label:hover {
+  background: rgba(8, 10, 20, 0.95);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 6px 20px rgba(91, 196, 207, 0.3);
+  text-shadow: 0 0 8px rgba(91, 196, 207, 0.6);
+}
+
+.label.highlighted {
+  background: rgba(91, 196, 207, 0.15);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 16px rgba(91, 196, 207, 0.4);
+}
+
+@keyframes labelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

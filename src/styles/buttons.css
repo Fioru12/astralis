@@ -1,0 +1,128 @@
+.info-actions {
+  display: flex;
+  gap: 8px;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.zoom-btn,
+.follow-btn {
+  flex: 1;
+  padding: 8px 12px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease !important;
+}
+.zoom-btn {
+  background: linear-gradient(
+    135deg,
+    rgba(91, 196, 207, 0.15),
+    rgba(91, 196, 207, 0.08)
+  ) !important;
+  border: 1px solid rgba(91, 196, 207, 0.3) !important;
+  color: var(--accent) !important;
+}
+.zoom-btn:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(91, 196, 207, 0.25),
+    rgba(91, 196, 207, 0.15)
+  ) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 4px 16px rgba(91, 196, 207, 0.25) !important;
+}
+.follow-btn {
+  background: linear-gradient(
+    135deg,
+    rgba(167, 139, 250, 0.15),
+    rgba(167, 139, 250, 0.08)
+  ) !important;
+  border: 1px solid rgba(167, 139, 250, 0.3) !important;
+  color: var(--accent-secondary) !important;
+}
+.follow-btn:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(167, 139, 250, 0.25),
+    rgba(167, 139, 250, 0.15)
+  ) !important;
+  border-color: var(--accent-secondary) !important;
+  box-shadow: 0 4px 16px rgba(167, 139, 250, 0.25) !important;
+}
+
+/* Bordi brillanti per elementi attivi */
+#ui:hover {
+  box-shadow:
+    var(--shadow),
+    0 0 50px rgba(91, 196, 207, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Effetto shimmer per il titolo */
+.ui-header .title {
+  position: relative;
+  background-size: 200% 100%;
+  animation: titleShimmer 4s ease-in-out infinite;
+}
+@keyframes titleShimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Pulsanti con effetto press realistico */
+#ui button {
+  transition: all 0.3s var(--ease-bounce);
+}
+#ui button:active {
+  transform: translateY(1px) scale(0.98);
+  transition: all 0.1s ease;
+}
+
+/* ════════════════════════════════════════════
+   SPEED LABEL & COMPACT BUTTONS
+   ════════════════════════════════════════════ */
+.speed-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  min-width: 60px;
+}
+.btn-compact {
+  padding: 7px 6px !important;
+  font-size: 11px !important;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+
+/* ════════════════════════════════════════════
+   ICON BUTTON (Settings, etc.)
+   ════════════════════════════════════════════ */
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--border) !important;
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+}
+.icon-btn:hover {
+  background: rgba(91, 196, 207, 0.15) !important;
+  border-color: var(--accent) !important;
+  transform: rotate(45deg) scale(1.1);
+  box-shadow: 0 0 20px rgba(91, 196, 207, 0.3);
+}
+.icon-btn:active {
+  transform: rotate(45deg) scale(0.95);
+}

@@ -150,7 +150,7 @@ Edit: `src/main.js` (main render loop in `animate()` function)
 
 ### Modify UI styling
 
-Edit: `src/style.css`
+Edit: the matching file in `src/styles/` (`style.css` is only the ordered index)
 
 ### Add orbital data
 
