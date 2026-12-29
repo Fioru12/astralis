@@ -19,6 +19,9 @@ src/styles/                stili divisi per pannello (l’ordine nell’indice c
 src/main.js                composizione: crea i moduli, li collega e fa girare il render loop
 src/types.d.ts             tipi d'appoggio per `npm run typecheck`
 src/core/appState.js       stato condiviso: tempo simulato, corpo scelto, vista attiva
+src/core/stage.js          scena, camera, renderer e sfondo
+src/core/sceneGroups.js    contenitori degli oggetti della scena
+src/bodies/buildCatalogues.js popola la scena con tutti i cataloghi
 src/core/sunScene.js       Sole, corona, bagliori e luci
 src/core/galaxyViews.js    mappa galattica, Bolla Locale, volo verso una stella
 src/core/scaleMode.js      passaggio scala didattica / reale
@@ -115,10 +118,9 @@ dalla build).
 
 ## Debito tecnico residuo
 
-- `src/main.js` (~780 righe, da 2373) crea i moduli, li collega e contiene il render
-  loop. Lo stato condiviso sta in `core/appState.js`; tastiera, pulsanti, impostazioni,
-  viste e luci sono moduli a sé. Resta lì la costruzione dei cataloghi, che è solo
-  una sequenza di chiamate.
+- `src/main.js` (~650 righe, da 2373) crea i moduli, li collega e contiene il render
+  loop. Lo stato condiviso sta in `core/appState.js`; scena, cataloghi, tastiera,
+  pulsanti, impostazioni, viste e luci sono moduli a sé.
 - Tipi: `npm run typecheck` controlla tutto `src` con regole tolleranti (`strict`
   spento). Trova percorsi, nomi e argomenti sbagliati; i tipi si possono stringere
   un modulo alla volta con commenti JSDoc.

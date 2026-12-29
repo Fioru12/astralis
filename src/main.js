@@ -4,9 +4,9 @@ import './dev-heartbeat.js'; // Keep dev server alive
 import { AU } from './utils/constants.js';
 import { julianDate, createTooltip } from './utils/helpers.js';
 import { textureLoader as TL } from './utils/textureLoader.js';
+import { createSceneGroups } from './core/sceneGroups.js';
 import { createStage } from './core/stage.js';
 import { createAppState } from './core/appState.js';
-import { createGalacticBeacon } from './core/galacticBeacon.js';
 import { createGalaxyViews } from './core/galaxyViews.js';
 import { applyInitialUrlState } from './core/initialUrlState.js';
 import { createScaleMode } from './core/scaleMode.js';
@@ -27,7 +27,6 @@ import { createCameraSystem, resetOverview, updateCamera } from './core/camera.j
 import { addLogDepthToScene } from './utils/logDepth.js';
 import { setupPostProcessing } from './core/postprocessing.js';
 import { createStarfield, updateStarfieldParallax } from './core/starfield.js';
-import { create3DSpiralGalaxy } from './core/spiralGalaxy.js';
 import { setupControls } from './core/controls.js';
 import { rebuildOrbits } from './core/orbits.js';
 
@@ -44,7 +43,6 @@ import { updateLabels, refreshLabelLanguage } from './ui/labels.js';
 import { buildStarList, setupMenuUI } from './ui/celestialMenu.js';
 import { setupTabs } from './ui/tabs.js';
 import { setupGlobalSearch } from './ui/search.js';
-import { createNavGrid } from './core/navGrid.js';
 
 import { getBodyLabel } from './data/celestialData.js';
 import { updateComets } from './bodies/comets.js';
@@ -265,33 +263,18 @@ const mouseMove = new THREE.Vector2();
 const raycaster = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
 
-const pGroup = new THREE.Group();
-scene.add(pGroup);
-const oGroup = new THREE.Group();
-scene.add(oGroup);
-const navGrid = createNavGrid();
-scene.add(navGrid);
-const cGroup = new THREE.Group();
-scene.add(cGroup);
-const aGroup = new THREE.Group();
-scene.add(aGroup);
-const hyperlaneGroup = new THREE.Group();
-hyperlaneGroup.name = 'hyperlanes';
-scene.add(hyperlaneGroup);
-const sectorGroup = new THREE.Group();
-sectorGroup.name = 'sectors';
-scene.add(sectorGroup);
-sectorGroup.visible = false; // Hidden by default, only visible in galactic map mode
-const localBubbleGroup = new THREE.Group();
-localBubbleGroup.name = 'localBubble';
-scene.add(localBubbleGroup);
-
-// ═══ 3D Spiral Galaxy (Milky Way) ═══
-const spiralGalaxy = create3DSpiralGalaxy();
-scene.add(spiralGalaxy);
-
-const earthBeacon = createGalacticBeacon();
-scene.add(earthBeacon.group);
+const {
+  pGroup,
+  oGroup,
+  navGrid,
+  cGroup,
+  aGroup,
+  hyperlaneGroup,
+  sectorGroup,
+  localBubbleGroup,
+  spiralGalaxy,
+  earthBeacon,
+} = createSceneGroups(scene);
 
 // ═══ Scala reale / didattica ═══
 const { realScale, setRealScale, updateScaleBadge } = createScaleMode({
