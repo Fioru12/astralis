@@ -15,6 +15,7 @@ import { setupServiceWorker } from './core/serviceWorker.js';
 import { createStarSelection } from './core/starSelection.js';
 import { createSunScene } from './core/sunScene.js';
 import { createSunBody } from './bodies/sunBody.js';
+import { buildCatalogues } from './bodies/buildCatalogues.js';
 import { updateBodies } from './bodies/updateBodies.js';
 import { setupControlPanel } from './ui/controlPanel.js';
 import { createDebugGui } from './ui/debugGui.js';
@@ -44,30 +45,10 @@ import { buildStarList, setupMenuUI } from './ui/celestialMenu.js';
 import { setupTabs } from './ui/tabs.js';
 import { setupGlobalSearch } from './ui/search.js';
 import { createNavGrid } from './core/navGrid.js';
-import { createGalaxySectors } from './core/galaxyGrid.js';
 
-import {
-  COMETS,
-  NEARBY_STARS,
-  SPACE_PROBES,
-  EXOPLANETS,
-  getBodyLabel,
-} from './data/celestialData.js';
-import { createComets, updateComets } from './bodies/comets.js';
-import {
-  createDustBelts,
-  createOortCloud,
-  updateDustBelts,
-  updateAsteroidBelts,
-} from './bodies/asteroidBelts.js';
-import {
-  createNearbyStars,
-  createHyperlanes,
-  createSpaceProbes,
-  createExoplanets,
-  createLocalBubbleConnections,
-  createLocalBubbleAxes,
-} from './bodies/starsAndExoplanets.js';
+import { getBodyLabel } from './data/celestialData.js';
+import { updateComets } from './bodies/comets.js';
+import { updateDustBelts, updateAsteroidBelts } from './bodies/asteroidBelts.js';
 import { customCursor } from './ui/customCursor.js';
 import { particleEffects } from './ui/particleEffects.js';
 import { toast } from './ui/toast.js';
@@ -84,17 +65,12 @@ import { soundManager } from './core/soundManager.js';
 import { shortcutsPanel } from './ui/shortcuts.js';
 import { getLang, applyI18nToDOM, onLangChange, t } from './i18n/index.js';
 import { settingsPanel } from './ui/settings.js';
-import {
-  addAtmosphereEffects,
-  updateAtmosphereEffects,
-  getAtmosphericPlanets,
-} from './ui/atmosphereEffects.js';
+import { updateAtmosphereEffects } from './ui/atmosphereEffects.js';
 import { onboarding } from './ui/onboarding.js';
 import { createLazyFeatures } from './ui/lazyFeatures.js';
 import { registerCommandActions } from './ui/commandActions.js';
 import { createTimeControls } from './core/timeControls.js';
 import { createNavigation } from './core/navigation.js';
-import { buildPlanetsAndMoons } from './bodies/planetBuilder.js';
 import { adaptiveQuality } from './core/adaptiveQuality.js';
 import { ConstellationManager } from './core/constellations.js';
 import { MeteorShowerManager } from './core/meteorShowers.js';
@@ -457,41 +433,21 @@ meshList.push(sunScene.sun);
 
 allBodies.push(createSunBody({ sunScene, labelsLayer: ui.labelsLayer, selectBody }));
 
-// ═══ Pianeti, lune, asteroidi e fasce (modulo estratto) ═══
-const { mainBelt, kuiperBelt } = buildPlanetsAndMoons({
+const { mainBelt, kuiperBelt, cometObjects } = buildCatalogues({
   scene,
   ui,
-  pGroup,
-  aGroup,
   allBodies,
   meshList,
   hitboxList,
   lodList,
   selectBody,
   getTimeOffset,
-  getTimeOffsetMs: getTimeOffset,
-});
-
-const cometObjects = createComets(COMETS, cGroup, hitboxList, ui, allBodies, meshList, selectBody);
-createNearbyStars(NEARBY_STARS, pGroup, ui, allBodies, meshList, selectBody);
-createHyperlanes(allBodies, hyperlaneGroup);
-createSpaceProbes(SPACE_PROBES, pGroup, ui, allBodies, selectBody);
-createExoplanets(EXOPLANETS, pGroup, ui, allBodies, meshList, selectBody, getTimeOffset);
-createDustBelts(scene);
-createOortCloud(scene);
-
-// Create Local Bubble graph connections and axes
-createLocalBubbleConnections(allBodies, localBubbleGroup);
-createLocalBubbleAxes(localBubbleGroup);
-localBubbleGroup.visible = false; // Hidden by default
-
-// Create territorial sectors after stars are positioned
-createGalaxySectors(allBodies, sectorGroup);
-
-// ═══ Aggiungi effetti atmosferici ai pianeti ═══
-getAtmosphericPlanets().forEach((planetKey) => {
-  const planetBody = allBodies.find((b) => b.key === planetKey);
-  if (planetBody) addAtmosphereEffects(planetBody, planetKey);
+  pGroup,
+  aGroup,
+  cGroup,
+  hyperlaneGroup,
+  sectorGroup,
+  localBubbleGroup,
 });
 
 addLogDepthToScene(scene);
