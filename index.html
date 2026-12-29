@@ -341,6 +341,27 @@
             Scienza
           </button>
         </div>
+        <div class="view-modes" role="group" aria-label="Scala" data-i18n-aria="aria_scale">
+          <button
+            id="scaleDidactic"
+            class="active"
+            aria-pressed="true"
+            data-tooltip="Pianeti ingranditi: si vedono bene ma le proporzioni non sono vere"
+            data-i18n-tooltip="tip_scale_didactic"
+            data-i18n="scale_didactic"
+          >
+            Scala didattica
+          </button>
+          <button
+            id="scaleReal"
+            aria-pressed="false"
+            data-tooltip="Dimensioni e distanze in proporzione: scopri quanto è vuoto lo spazio"
+            data-i18n-tooltip="tip_scale_real"
+            data-i18n="scale_real"
+          >
+            Scala reale
+          </button>
+        </div>
         <div class="row">
           <button
             id="resetCam"
@@ -724,6 +745,15 @@
           <span data-i18n="guide_show_sectors">Mostra Settori</span>
         </label>
       </div>
+    </div>
+
+    <!-- Avviso della scala reale -->
+    <div id="scaleBadge" role="status" hidden>
+      <div>
+        <strong data-i18n="scale_real">Scala reale</strong>
+        <span id="scaleFact"></span>
+      </div>
+      <button id="scaleExit" data-i18n="scale_exit">Torna alla scala didattica</button>
     </div>
 
     <!-- Interactive Radar Minimap HUD -->

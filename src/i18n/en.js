@@ -108,6 +108,24 @@ export const en = {
   toast_warp: 'Warp jump complete: destination {name}!',
   toast_route: 'Course set for {name}',
   toast_load_failed: 'Loading failed: please reload the page.',
+  scale_didactic: 'Educational scale',
+  scale_real: 'True scale',
+  scale_exit: 'Back to educational scale',
+  aria_scale: 'Size scale',
+  tip_scale_didactic: 'Enlarged planets: easy to see, but not in true proportion',
+  tip_scale_real: 'Sizes and distances in proportion: see how empty space is',
+  cmd_action_scale: 'True / educational scale',
+  scale_fact_intro:
+    'The planets are here, but too small to see: the bright dots are markers. Pick one to fly to it.',
+  scale_fact_earth: '{name}: {km} km across. The Sun is {n} of its diameters away.',
+  scale_fact_sun: 'The Sun is {earths} Earths wide.',
+  scale_fact_planet:
+    '{name}: {km} km across ({earths} Earths). The Sun is {n} of its diameters away.',
+  scale_fact_moon:
+    '{name}: {km} km across ({earths} Earths). Its planet is {n} of its diameters away.',
+  scale_fact_other: '{name}: {km} km across.',
+  scale_unsupported:
+    '{name} cannot be shown at true scale: switching back to the educational scale.',
   btn_distances: '📏 Distances',
   btn_catalog: '🪐 Catalog',
   btn_local_bubble: '🫧 Local Bubble',

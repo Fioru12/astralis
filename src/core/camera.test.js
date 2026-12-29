@@ -126,3 +126,36 @@ describe('updateCamera in orbita', () => {
     expect(cam.tPivot.x).toBe(100);
   });
 });
+
+describe('updateCamera in scala reale', () => {
+  const body = () => ({ visualR: 0.0034, pivot: new THREE.Group() });
+
+  it('raggiunge corpi minuscoli senza fermarsi prima', () => {
+    const cam = createCameraSystem();
+    const earth = body();
+    earth.pivot.position.set(80, 0, 0);
+    cam.zoomTarget = { body: earth, finalRadius: earth.visualR * 8 };
+    cam.isTransitioning = true;
+    const camera = new THREE.PerspectiveCamera();
+    for (let i = 0; i < 400; i++) updateCamera(cam, camera, 1 / 60, {});
+    expect(cam.zoomTarget).toBeNull();
+    expect(cam.radius).toBeCloseTo(earth.visualR * 8, 3);
+    expect(cam.pivot.distanceTo(earth.pivot.position)).toBeLessThan(earth.visualR / 10);
+  });
+
+  it('insegue il corpo in movimento e smette se la vista va altrove', () => {
+    const cam = createCameraSystem();
+    const earth = body();
+    const camera = new THREE.PerspectiveCamera();
+    cam.trackBody = earth;
+    cam.radius = cam.tRadius = 0.03;
+    updateCamera(cam, camera, 1 / 60, {});
+    earth.pivot.position.x += 0.01;
+    updateCamera(cam, camera, 1 / 60, {});
+    expect(cam.pivot.x).toBeCloseTo(0.01, 6);
+
+    cam.tPivot.set(50, 0, 0);
+    updateCamera(cam, camera, 1 / 60, {});
+    expect(cam.trackBody).toBeNull();
+  });
+});

@@ -304,19 +304,27 @@ function buildPlanet(ctx, def) {
 }
 
 function buildMoon(ctx, def) {
-  const { meshList, lodList, allBodies, selectBody } = ctx;
+  const { pGroup, meshList, lodList, allBodies, selectBody } = ctx;
   const parentFn = () => allBodies.find((b) => b.key === def.parent);
   const pivot = new THREE.Group();
+  pGroup.add(pivot);
 
   let mesh;
   if (def.key === 'Phobos' || def.key === 'Deimos') {
-    const irregularGeometry = new THREE.DodecahedronGeometry(def.radius, 0);
+    const irregularGeometry = new THREE.IcosahedronGeometry(def.radius, 4);
     const positions = irregularGeometry.attributes.position;
     for (let i = 0; i < positions.count; i++) {
       const x = positions.getX(i),
         y = positions.getY(i),
         z = positions.getZ(i);
-      const noise = 0.8 + Math.random() * 0.4;
+      // Dipende solo dalla posizione: i vertici condivisi da più facce si spostano
+      // insieme, altrimenti la superficie si apre in crepe.
+      const f = 2.2 / def.radius;
+      const noise =
+        1 +
+        0.12 * Math.sin(x * f + 1.3) * Math.cos(y * f * 1.4) +
+        0.08 * Math.sin(z * f * 2.1 + y * f) +
+        0.03 * Math.sin((x + y + z) * f * 4.3);
       positions.setXYZ(i, x * noise, y * noise, z * noise);
     }
     irregularGeometry.computeVertexNormals();
@@ -328,6 +336,9 @@ function buildMoon(ctx, def) {
     } else mat.color = new THREE.Color(def.color);
     mesh = new THREE.Mesh(irregularGeometry, mat);
     mesh.castShadow = true;
+    mesh.userData.bodyKey = def.key;
+    pivot.add(mesh);
+    meshList.push(mesh);
   } else {
     const pm = makePlanetMesh(def.radius, def.tex || null, def.color, def.key, def.type);
     mesh = pm.mesh || pm;
@@ -362,15 +373,14 @@ function buildMoon(ctx, def) {
       const ms = Date.now() + ctx.getTimeOffsetMs();
       const angle = ((ms / (def.period * 1000)) * Math.PI * 2) % (Math.PI * 2);
       const incl = (def.inclination || 5) * DEG;
-      return pb.pivot.position
-        .clone()
-        .add(
-          new THREE.Vector3(
-            Math.cos(angle) * def.dist,
-            Math.sin(angle) * def.dist * Math.sin(incl),
-            Math.sin(angle) * def.dist * Math.cos(incl * 0.3)
-          )
-        );
+      return pb.pivot.position.clone().add(
+        new THREE.Vector3(
+          // body.dist: cambia tra scala didattica e reale
+          Math.cos(angle) * body.dist,
+          Math.sin(angle) * body.dist * Math.sin(incl),
+          Math.sin(angle) * body.dist * Math.cos(incl * 0.3)
+        )
+      );
     },
   };
   if (labelEl) {

@@ -7,6 +7,19 @@ import * as THREE from 'three';
 import { enterFly, exitFly } from './camera.js';
 import { highlightInventory } from '../ui/inventory.js';
 
+/** Il raycaster ignora la visibilità: esclude i corpi nascosti (loro o un antenato). */
+function isPickable(hit) {
+  if (!hit.object.userData.bodyKey) return false;
+  for (let o = hit.object; o; o = o.parent) {
+    // Gli hitbox sono invisibili per costruzione: conta la visibilità dei contenitori.
+    if (o !== hit.object && !o.visible) return false;
+  }
+  return true;
+}
+
+const clampFollow = (cam, dist) =>
+  Math.max(cam.minFollow > 0 ? 5 : cam.followBody.visualR * 1.5, Math.min(50000, dist));
+
 export function setupControls(
   cam,
   camera,
@@ -59,9 +72,7 @@ export function setupControls(
           -(e.clientY / window.innerHeight) * 2 + 1
         );
         raycaster.setFromCamera(mouseMove, camera);
-        const hits = raycaster
-          .intersectObjects([...meshList, ...hitboxList])
-          .filter((h) => h.object.userData.bodyKey);
+        const hits = raycaster.intersectObjects([...meshList, ...hitboxList]).filter(isPickable);
         if (hits.length > 0) {
           const b = allBodies.find((x) => x.key === hits[0].object.userData.bodyKey);
           ui.hoveredBody = b || null;
@@ -165,9 +176,7 @@ export function setupControls(
     }
     mouse.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
     raycaster.setFromCamera(mouse, camera);
-    const hits = raycaster
-      .intersectObjects([...meshList, ...hitboxList])
-      .filter((h) => h.object.userData.bodyKey);
+    const hits = raycaster.intersectObjects([...meshList, ...hitboxList]).filter(isPickable);
     if (hits.length === 0) enterFly(cam, camera, renderer, setCamLabel, showHint);
   });
 
@@ -179,7 +188,7 @@ export function setupControls(
       return;
     }
     if (cam.mode === 'follow') {
-      cam.followDist = Math.max(5, Math.min(50000, cam.followDist * (1 + e.deltaY * 0.001)));
+      cam.followDist = clampFollow(cam, cam.followDist * (1 + e.deltaY * 0.001));
       return;
     }
     cam.tRadius *= 1 + e.deltaY * 0.001;
@@ -246,7 +255,7 @@ export function setupControls(
           // Smooth zoom damping
           const smoothFactor = 1 + (factor - 1) * 0.7;
           if (cam.mode === 'follow') {
-            cam.followDist = Math.max(5, Math.min(50000, cam.followDist * smoothFactor));
+            cam.followDist = clampFollow(cam, cam.followDist * smoothFactor);
           } else {
             cam.tRadius *= smoothFactor;
             cam.tRadius = Math.max(cam.minRadius, Math.min(cam.maxRadius, cam.tRadius));
@@ -301,9 +310,7 @@ export function setupControls(
           -(t.clientY / window.innerHeight) * 2 + 1
         );
         raycaster.setFromCamera(mouse, camera);
-        const hits = raycaster
-          .intersectObjects([...meshList, ...hitboxList])
-          .filter((h) => h.object.userData.bodyKey);
+        const hits = raycaster.intersectObjects([...meshList, ...hitboxList]).filter(isPickable);
         if (hits.length === 0) {
           enterFly(cam, camera, renderer, setCamLabel, showHint);
         } else {
@@ -356,9 +363,7 @@ function handleClick(
 
   mouse.set((cx / window.innerWidth) * 2 - 1, -(cy / window.innerHeight) * 2 + 1);
   raycaster.setFromCamera(mouse, camera);
-  const hits = raycaster
-    .intersectObjects([...meshList, ...hitboxList])
-    .filter((h) => h.object.userData.bodyKey);
+  const hits = raycaster.intersectObjects([...meshList, ...hitboxList]).filter(isPickable);
   if (hits.length > 0) {
     const body = allBodies.find((b) => b.key === hits[0].object.userData.bodyKey);
     if (body) selectBody(body);

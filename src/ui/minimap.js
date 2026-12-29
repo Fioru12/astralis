@@ -4,6 +4,7 @@
  * Renders real-time planetary orbits, planet blips, camera view cone, and galactic stars.
  */
 
+import { AU } from '../utils/constants.js';
 import { getLang, t } from '../i18n/index.js';
 import { getBodyLabel } from '../data/celestialData.js';
 
@@ -266,11 +267,14 @@ export class Minimap {
     });
 
     systemBodies.forEach((body) => {
-      const bodyWorldPos = typeof body.getPos === 'function' ? body.getPos() : body.pivot.position;
+      // Solo gli esopianeti hanno pivot relativo: per gli altri getPos() senza data
+      // restituisce NaN e il radar restava vuoto.
+      const bodyWorldPos =
+        body.type === 'exoplanet' && body.getPos ? body.getPos() : body.pivot.position;
       const dx = bodyWorldPos.x - hostPos.x;
       const dz = bodyWorldPos.z - hostPos.z;
       const distFromCenter = Math.sqrt(dx * dx + dz * dz);
-      const distAU = isSunSystem ? distFromCenter / 30 : Math.max(0.2, distFromCenter / 3000);
+      const distAU = isSunSystem ? distFromCenter / AU : Math.max(0.2, distFromCenter / 3000);
 
       if (distAU <= maxAU * 1.5 || !isSunSystem) {
         const rRatio = Math.min(

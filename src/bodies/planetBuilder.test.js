@@ -68,6 +68,21 @@ describe('buildPlanetsAndMoons', () => {
   }, 60000);
 });
 
+describe('lune', () => {
+  it('sono nella scena, non solo nelle etichette', () => {
+    const { ctx } = makeCtx();
+    buildPlanetsAndMoons(ctx);
+    const moons = ctx.allBodies.filter((b) => b.type === 'moon');
+    expect(moons.length).toBe(18);
+    for (const m of moons) {
+      expect(m.pivot.parent, m.key).toBe(ctx.pGroup);
+      let meshes = 0;
+      m.pivot.traverse((o) => (meshes += o.isMesh ? 1 : 0));
+      expect(meshes, m.key).toBeGreaterThan(0);
+    }
+  }, 60000);
+});
+
 describe('anelli planetari', () => {
   it("giacciono sul piano equatoriale (seguono l'inclinazione dell'asse)", () => {
     const { ctx } = makeCtx();

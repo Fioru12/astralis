@@ -2294,6 +2294,14 @@ export function getBodyDesc(body, lang = 'it') {
 
 export function getBodyPeriod(body, lang = 'it') {
   if (!body || body.period === undefined) return undefined;
+  // Le lune hanno il periodo in secondi (serve all'orbita): mostralo in giorni.
+  if (body.type === 'moon' && typeof body.period === 'number') {
+    const days = body.period / 86400;
+    const value = days.toLocaleString(lang === 'en' ? 'en-US' : 'it-IT', {
+      maximumFractionDigits: days < 10 ? 2 : 1,
+    });
+    return `${value} ${lang === 'en' ? 'days' : 'giorni'}`;
+  }
   return lang === 'en' ? body.periodEn || body.period : body.period;
 }
 

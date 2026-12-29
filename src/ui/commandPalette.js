@@ -201,6 +201,7 @@ export class CommandPalette {
         label: t('cmd_action_systems') || 'Mondi Alieni & Sistemi Stellari',
         id: 'systems',
       },
+      { type: 'action', icon: '📐', label: t('cmd_action_scale'), id: 'toggle_scale' },
       { type: 'action', icon: '📷', label: t('cmd_action_screenshot'), id: 'screenshot' },
       { type: 'action', icon: '🔗', label: t('cmd_action_share'), id: 'share' },
       { type: 'action', icon: '🔊', label: t('cmd_action_sound'), id: 'sound' },

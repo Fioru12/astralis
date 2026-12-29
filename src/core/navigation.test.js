@@ -10,6 +10,8 @@ function makeCtx(overrides = {}) {
       CAM: {
         radius: 900,
         tRadius: 900,
+        minFocus: 26,
+        minFollow: 40,
         tTheta: 0,
         tPhi: 0,
         tPivot: new THREE.Vector3(),

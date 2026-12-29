@@ -28,7 +28,7 @@ export function createNavigation(ctx) {
 
   function enterFollow(body) {
     enterFollowModule(CAM, body, setLabel, hint);
-    CAM.followDist = Math.max(body.visualR * 10, 40);
+    CAM.followDist = Math.max(body.visualR * 10, CAM.minFollow);
     CAM.isTransitioning = true;
   }
 
@@ -36,12 +36,13 @@ export function createNavigation(ctx) {
     if (!body || !body.pivot) return;
     CAM.zoomTarget = {
       body,
-      finalRadius: Math.max(body.visualR * 8, 26),
+      finalRadius: Math.max(body.visualR * 8, CAM.minFocus),
       startTime: performance.now(),
       duration,
       startRadius: CAM.radius,
       startPivot: CAM.pivot.clone(),
     };
+    CAM.trackBody = ctx.isRealScale?.() ? body : null;
     CAM.isTransitioning = true;
     CAM.mode = 'orbit';
     CAM.followBody = null;

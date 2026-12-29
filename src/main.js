@@ -13,6 +13,8 @@ import { textureLoader as TL } from './utils/textureLoader.js';
 import { generateProceduralMilkyWay } from './utils/proceduralTextures.js';
 import { createCameraSystem, updateCamera } from './core/camera.js';
 import { getGraphicsPreset } from './core/graphicsPresets.js';
+import { RealScale, scaleFacts } from './core/realScale.js';
+import { addLogDepthToScene } from './utils/logDepth.js';
 import { setupPostProcessing } from './core/postprocessing.js';
 import { createStarfield, updateStarfieldParallax, setMilkyWayVisible } from './core/starfield.js';
 import { create3DSpiralGalaxy } from './core/spiralGalaxy.js';
@@ -103,6 +105,7 @@ let customDate = null;
 let galaxyMapMode = false;
 let localBubbleMode = false; // Local Bubble 3D graph visualization
 const lastOrbitTRef = { current: null };
+let nearDidactic = 0.1;
 const hintTimerRef = { current: null };
 
 // Global arrays (must be declared early, before functions use them)
@@ -273,6 +276,7 @@ function applyInitialURLState() {
     const body = allBodies.find((item) => item.key === requestedBody);
     if (body) selectBody(body);
   }
+  if (urlState.get('scale') === 'real') setRealScale(true);
   if (view === 'galaxy' && !galaxyMapMode) toggleGalaxyMap();
   if (view === 'local-bubble' && !localBubbleMode) toggleLocalBubble();
   if (view === 'timetravel') void toggleTimeTravel();
@@ -448,6 +452,7 @@ if (ui.resetCam)
     CAM.tPhi = 1.05;
     CAM.tPivot.set(0, 0, 0);
     CAM.followBody = null;
+    updateScaleBadge(null);
     setCamLabel(ui, 'orbit');
   };
 if (ui.yearBack)
@@ -501,6 +506,7 @@ const {
   selectBody,
   setCamLabel,
   showHint,
+  isRealScale: () => realScale.active,
 });
 
 // ═══ Lazy features + command palette (moduli estratti) ═══
@@ -522,6 +528,7 @@ const {
   getObservatoryIfCreated,
   toggleObservatory,
 } = createLazyFeatures({
+  exitRealScale: () => setRealScale(false),
   scene,
   camera,
   renderer,
@@ -542,6 +549,12 @@ const {
 
 registerCommandActions({
   ui,
+  realScale: {
+    toggle: () => setRealScale(!realScale.active),
+    get active() {
+      return realScale.active;
+    },
+  },
   allBodies,
   CAM,
   commandPalette,
@@ -601,6 +614,7 @@ function applyViewMode(mode) {
 }
 
 function zoomToStar(starKey) {
+  setRealScale(false);
   const star = allBodies.find((b) => b.key === starKey);
   if (!star) return;
   exitFly();
@@ -625,6 +639,7 @@ function zoomToStar(starKey) {
 
 function toggleGalaxyMap() {
   galaxyMapMode = !galaxyMapMode;
+  if (galaxyMapMode) setRealScale(false);
   localBubbleMode = false; // Disable Local Bubble when switching to galaxy map
   if (galaxyMapMode) {
     setMilkyWayVisible(scene, true);
@@ -680,6 +695,7 @@ function toggleGalaxyMap() {
 function toggleLocalBubble() {
   localBubbleMode = !localBubbleMode;
   if (localBubbleMode) {
+    setRealScale(false);
     setMilkyWayVisible(scene, false, 'localbubble');
     // Disable galaxy map when switching to Local Bubble
     galaxyMapMode = false;
@@ -882,8 +898,91 @@ const beaconRing = new THREE.Mesh(beaconRingGeo, beaconRingMat);
 beaconRing.rotation.x = -Math.PI / 2;
 earthBeaconGroup.add(beaconRing);
 
+// ═══ Scala reale / didattica ═══
+let focused = null;
+const realScale = new RealScale({
+  allBodies,
+  onChange: (active) => {
+    CAM.minRadius = active ? 1e-5 : 50;
+    CAM.minFocus = active ? 0 : 26;
+    CAM.minFollow = active ? 0 : 40;
+    CAM.trackBody = null;
+    if (active) nearDidactic = camera.near;
+    camera.near = active ? 1e-6 : nearDidactic;
+    camera.updateProjectionMatrix();
+    // La mappa d'ombra non può risolvere corpi così piccoli: darebbe solo artefatti.
+    sunLight.castShadow = !active;
+    [
+      ['scaleDidactic', !active],
+      ['scaleReal', active],
+    ].forEach(([id, on]) => {
+      const button = document.getElementById(id);
+      button?.classList.toggle('active', on);
+      button?.setAttribute('aria-pressed', String(on));
+    });
+    updateScaleBadge(focused);
+    if (focused && CAM.mode === 'orbit') zoomToBody(focused);
+    else if (focused && CAM.mode === 'follow') enterFollow(focused);
+  },
+});
+
+function setRealScale(active) {
+  if (active && galaxyMapMode) toggleGalaxyMap();
+  if (active && localBubbleMode) toggleLocalBubble();
+  if (active && selectedBody && !realScale.supports(selectedBody)) {
+    selectBody(null);
+    CAM.tRadius = 900;
+    CAM.tPivot.set(0, 0, 0);
+  }
+  // Rivola sul corpo solo se era inquadrato: dalla vista generale si resta lì.
+  const pos = selectedBody?.pivot?.position;
+  focused =
+    pos && (CAM.mode === 'follow' || CAM.tPivot.distanceTo(pos) < selectedBody.visualR * 20)
+      ? selectedBody
+      : null;
+  const instant = document.documentElement.getAttribute('data-reduce-motion') === '1';
+  realScale.set(active, { instant });
+}
+
+function updateScaleBadge(body = selectedBody) {
+  const badge = document.getElementById('scaleBadge');
+  const fact = document.getElementById('scaleFact');
+  if (!badge || !fact) return;
+  badge.hidden = !realScale.active;
+  const data = scaleFacts(body);
+  if (!data) {
+    fact.textContent = t('scale_fact_intro');
+    return;
+  }
+  const num = (v) =>
+    v.toLocaleString(getLang() === 'it' ? 'it-IT' : 'en-US', {
+      maximumFractionDigits: v < 0.1 ? 3 : v < 10 ? 2 : 0,
+    });
+  const key =
+    body.key === 'Sun'
+      ? 'scale_fact_sun'
+      : body.key === 'Earth'
+        ? 'scale_fact_earth'
+        : !data.orbitInDiameters
+          ? 'scale_fact_other'
+          : body.type === 'moon'
+            ? 'scale_fact_moon'
+            : 'scale_fact_planet';
+  fact.textContent = t(key, {
+    name: getBodyLabel(body, getLang()),
+    km: num(data.diameterKm),
+    earths: num(data.earths),
+    n: num(data.orbitInDiameters ?? 0),
+  });
+}
+
 function selectBody(body) {
+  if (body && realScale.active && !realScale.supports(body)) {
+    toast.info(t('scale_unsupported', { name: getBodyLabel(body, getLang()) }));
+    setRealScale(false);
+  }
   selectedBody = body;
+  updateScaleBadge();
   if (!body) {
     if (ui.infoPanel) ui.infoPanel.classList.remove('visible');
     highlightInventory(ui.invList, null);
@@ -1168,6 +1267,7 @@ scene.add(sunCorona);
   scene.add(sp);
   sp._isSunGlow = true;
   sp._baseOpacity = sp.material.opacity;
+  sp._baseScale = sc;
 });
 
 let sunLabel = null;
@@ -1242,6 +1342,8 @@ getAtmosphericPlanets().forEach((planetKey) => {
   if (planetBody) addAtmosphereEffects(planetBody, planetKey);
 });
 
+addLogDepthToScene(scene);
+
 setupMenuUI(ui, allBodies, getSelectedBody, selectBody, zoomToStar, hyperlaneGroup);
 
 function updateMinimap() {
@@ -1282,22 +1384,33 @@ function updateSceneDetailVisibility() {
   const selectedIsComet = selectedBody?.type === 'comet';
   const selectedIsAsteroid = selectedBody?.type === 'asteroid';
   const closeSunFocus =
-    selectedBody?.key === 'Sun' && camera.position.distanceTo(sunPivot.position) < 260;
+    selectedBody?.key === 'Sun' &&
+    camera.position.distanceTo(sunPivot.position) < 260 * realScale.sunScale;
   allBodies.forEach((body) => {
-    if (body.pivot) body.pivot.visible = !closeSunFocus || body.key === 'Sun';
+    if (body.pivot)
+      body.pivot.visible = !body.hiddenByScale && (!closeSunFocus || body.key === 'Sun');
   });
-  if (mainBelt) mainBelt.visible = showBelts;
-  if (kuiperBelt) kuiperBelt.visible = showBelts;
+  // Le rocce delle fasce sono enormi rispetto al vero: via in scala reale.
+  if (mainBelt) mainBelt.visible = showBelts && !realScale.active;
+  if (kuiperBelt) kuiperBelt.visible = showBelts && !realScale.active;
+  if (!localBubbleMode) {
+    // Rotte e settori tra le stelle: dentro il Sistema Solare sembravano orbite
+    // e tingevano di blu lo sfondo, quindi solo nella mappa o da molto lontano.
+    const interstellar = galaxyMapMode || CAM.radius > 5000;
+    hyperlaneGroup.visible = interstellar && (ui.showHyperlanes?.checked ?? true);
+    sectorGroup.visible = interstellar && (ui.showSectors?.checked ?? true);
+  }
   // Small moving objects are useful in the overview, but at planet scale
   // they can pass directly in front of the camera and read as large squares.
   // Keep the relevant collection visible when the user is actually exploring it.
-  cGroup.visible = !closeFocus || selectedIsComet;
+  cGroup.visible = !realScale.active && (!closeFocus || selectedIsComet);
   aGroup.visible = !closeFocus || selectedIsAsteroid;
   const mainDust = scene.getObjectByName('mainDustBelt');
   const kuiperDust = scene.getObjectByName('kuiperDustBelt');
   const oort = scene.getObjectByName('oortCloud');
-  if (mainDust) mainDust.visible = !closeFocus && quality !== 'low';
-  if (kuiperDust) kuiperDust.visible = !closeFocus && quality !== 'low';
+  const showDust = !closeFocus && quality !== 'low' && !realScale.active;
+  if (mainDust) mainDust.visible = showDust;
+  if (kuiperDust) kuiperDust.visible = showDust;
   if (oort) oort.visible = !closeFocus && quality === 'high';
   if (closeFocus) {
     allBodies.forEach((body) => {
@@ -1318,7 +1431,7 @@ function animate() {
 
     adaptiveQuality.update(now);
 
-    updateCamera(CAM, camera, dt, keys);
+    realScale.update(dt);
 
     inspectionFill.position.copy(camera.position);
     inspectionFill.target.position.copy(selectedBody?.pivot?.position || CAM.pivot);
@@ -1349,12 +1462,19 @@ function animate() {
       if (b.glow?.material) {
         // Il bagliore serve a vedere i corpi da lontano: da vicino coprirebbe
         // superficie e anelli, quindi sfuma sotto ~40 raggi di distanza.
-        const near =
-          b.type === 'star'
-            ? 1
-            : glowProximityFactor(camera.position.distanceTo(b.pivot.position), b.radius);
-        b.glow.material.opacity = (isH ? 0.9 : 0.42) * near;
-        const sc = b.radius * (isH ? 7 : 5.5);
+        const k = b.scaleK ?? 1;
+        const camDist = camera.position.distanceTo(b.pivot.position);
+        const near = b.type === 'star' ? 1 : glowProximityFactor(camDist, b.radius * k);
+        let sc = b.radius * (isH ? 7 : 5.5);
+        let opacity = isH ? 0.9 : 0.42;
+        if (realScale.t > 0 && b.scaleK) {
+          // In scala reale fa da segnaposto: dimensione costante sullo schermo.
+          // Per le lune solo da vicino, altrimenti si sovrappone al pianeta.
+          const marker = b.type === 'moon' && camDist > b.dist * 25 ? 0 : 0.016 * camDist;
+          sc = Math.max(sc, (marker * realScale.t) / k);
+          opacity = 0.9;
+        }
+        b.glow.material.opacity = opacity * near;
         b.glow.scale.set(sc, sc, 1);
       }
       if (b.key === 'Earth' && b.mesh?.material?.uniforms) {
@@ -1375,6 +1495,9 @@ function animate() {
         if (typeof b.updatePos === 'function') b.updatePos();
       }
     });
+
+    // Dopo i corpi: così l'inseguimento in scala reale non resta indietro di un fotogramma.
+    updateCamera(CAM, camera, dt, keys);
 
     updateAsteroidBelts(mainBelt, kuiperBelt, mult, paused);
     updateComets(cometObjects, dt, mult, paused, ui, camera);
@@ -1431,7 +1554,9 @@ function animate() {
     // ═══ Advanced sun shader update ═══
     updateSunShader(sun, sunCorona);
     const sunDistance = camera.position.distanceTo(sunPivot.position);
-    const farFromSun = THREE.MathUtils.smoothstep(sunDistance, SUN_R * 4, SUN_R * 16);
+    const sunR = SUN_R * realScale.sunScale;
+    const farFromSun = THREE.MathUtils.smoothstep(sunDistance, sunR * 4, sunR * 16);
+    sunCorona.scale.setScalar(realScale.sunScale);
     if (sun.userData.material?.uniforms?.intensity) {
       sun.userData.material.uniforms.intensity.value = THREE.MathUtils.lerp(0.68, 1.1, farFromSun);
     }
@@ -1445,6 +1570,13 @@ function animate() {
     }
     scene.children.forEach((child) => {
       if (child._isSunGlow && child.material) {
+        // In scala reale il Sole da lontano è meno di un pixel: resta un punto luminoso.
+        child.scale.setScalar(
+          Math.max(
+            child._baseScale * realScale.sunScale,
+            realScale.t * sunDistance * 0.00035 * child._baseScale
+          )
+        );
         child.material.opacity = child._baseOpacity * THREE.MathUtils.lerp(0.16, 1, farFromSun);
       }
     });
@@ -1452,7 +1584,7 @@ function animate() {
     invDistFrame++;
     if (invDistFrame % 60 === 0) updateInventoryDistances(allBodies, AU);
 
-    updateLabels(allBodies, camera, ui, selectedBody);
+    updateLabels(allBodies, camera, ui, selectedBody, realScale.sunScale);
     updateMinimap();
     updateSceneDetailVisibility();
 
@@ -1522,6 +1654,7 @@ function startApp() {
     window.__astralisLangHook = true;
     onLangChange((lang) => {
       refreshLabelLanguage(allBodies, lang);
+      updateScaleBadge();
       if (ui.invList) buildInventory(ui.invList, allBodies, selectBody);
       if (ui.starList) buildStarList(ui.starList, allBodies, '', zoomToStar);
       if (selectedBody && ui.infoPanel?.classList.contains('visible')) {
@@ -1535,6 +1668,7 @@ function startApp() {
   setupTabs();
   setupGlobalSearch(allBodies, selectBody, zoomToBody);
   habitableZoneManager.init(allBodies);
+  addLogDepthToScene(scene);
 
   commandPalette.registerActions({
     toggle_habitable_zone: () => {
@@ -1574,6 +1708,10 @@ function startApp() {
   settingsPanel.init();
   initTooltips();
   applyI18nToDOM();
+  ['scaleDidactic', 'scaleExit'].forEach((id) =>
+    document.getElementById(id)?.addEventListener('click', () => setRealScale(false))
+  );
+  document.getElementById('scaleReal')?.addEventListener('click', () => setRealScale(true));
   ui.viewExplore?.addEventListener('click', () => applyViewMode('explore'));
   ui.viewCinema?.addEventListener('click', () => applyViewMode('cinema'));
   ui.viewScience?.addEventListener('click', () => applyViewMode('science'));

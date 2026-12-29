@@ -5,6 +5,7 @@ function makeDeps(overrides = {}) {
   const registered = {};
   return {
     deps: {
+      realScale: { toggle: vi.fn(), active: true },
       ui: { toggle: { click: vi.fn() }, resetCam: { click: vi.fn() } },
       allBodies: [{ key: 'Earth', label: 'Terra' }],
       CAM: { tRadius: 0, tPhi: 0, tPivot: { set() {} } },

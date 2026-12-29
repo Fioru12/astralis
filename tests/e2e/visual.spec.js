@@ -97,3 +97,26 @@ test('lo sfondo dello spazio resta scuro', async ({ page }) => {
   const { corner } = await flyTo(page, 'Urano');
   expect(Math.max(...corner), `colore ${corner}`).toBeLessThan(60);
 });
+
+test('in scala reale i pianeti sono invisibili da lontano e nitidi da vicino', async ({ page }) => {
+  await openApp(page);
+  await page.getByRole('tab', { name: /Vista/ }).click();
+  await page.locator('#scaleReal').click();
+  await expect(page.locator('#scaleBadge')).toBeVisible();
+  await expect(page.locator('#scaleReal')).toHaveAttribute('aria-pressed', 'true');
+
+  const { mean } = await flyTo(page, 'Giove');
+  const [r, g, b] = mean;
+  expect(r, `colore ${mean}`).toBeGreaterThan(b);
+  expect(g).toBeGreaterThan(60);
+  await expect(page.locator('#scaleFact')).toContainText('139.822 km');
+});
+
+test('la scala reale si condivide via link e si annulla per le stelle', async ({ page }) => {
+  await openApp(page, '&scale=real');
+  await expect(page.locator('#scaleBadge')).toBeVisible();
+  const search = page.getByRole('combobox', { name: /Cerca/ }).first();
+  await search.fill('Sirio');
+  await search.press('Enter');
+  await expect(page.locator('#scaleBadge')).toBeHidden();
+});

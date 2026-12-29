@@ -3,7 +3,7 @@
  */
 import { isValidBodyKey } from '../utils/sanitize.js';
 
-const PARAMS = ['body', 'view', 'date', 'speed', 'theme', 'lang', 'preset'];
+const PARAMS = ['body', 'view', 'date', 'speed', 'theme', 'lang', 'preset', 'scale'];
 
 export class URLState {
   constructor() {

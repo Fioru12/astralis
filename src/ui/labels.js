@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { getBodyLabel } from '../data/celestialData.js';
 
-const SUN_OCC_R = 24;
+import { SUN_OCC_R } from '../utils/constants.js';
 
 /**
  * Ri-applica la lingua corrente alle etichette 3D già create.
@@ -18,27 +18,28 @@ export function refreshLabelLanguage(allBodies, lang) {
 const proj = new THREE.Vector3();
 const worldPos = new THREE.Vector3();
 
-function isOccluded(wp, camera) {
+function isOccluded(wp, camera, sunScale) {
   const C = camera.position.clone(),
     v = wp.clone().sub(C);
   const vv = v.dot(v);
   if (vv < 1e-12) return false;
   const t = -C.dot(v) / vv;
   if (t <= 0 || t >= 1) return false;
-  return C.clone().add(v.multiplyScalar(t)).length() < SUN_OCC_R;
+  return C.clone().add(v.multiplyScalar(t)).length() < SUN_OCC_R * sunScale;
 }
 
-export function updateLabels(allBodies, camera, ui, selectedBody) {
+export function updateLabels(allBodies, camera, ui, selectedBody, sunScale = 1) {
   const show = ui.labels ? ui.labels.checked : true;
   if (ui.labelsLayer) ui.labelsLayer.style.display = show ? 'block' : 'none';
   if (!show) return;
 
   const occupied = [];
   const closeSunFocus =
-    selectedBody?.key === 'Sun' && camera.position.distanceTo(selectedBody.pivot.position) < 260;
+    selectedBody?.key === 'Sun' &&
+    camera.position.distanceTo(selectedBody.pivot.position) < 260 * sunScale;
   allBodies.forEach((b) => {
     if (!b.labelEl || !b.pivot) return;
-    if (closeSunFocus && b.key !== 'Sun') {
+    if (b.hiddenByScale || (closeSunFocus && b.key !== 'Sun')) {
       b.labelEl.style.display = 'none';
       return;
     }
@@ -47,7 +48,7 @@ export function updateLabels(allBodies, camera, ui, selectedBody) {
     else worldPos.copy(b.pivot.position);
     proj.copy(worldPos).project(camera);
     const inV = proj.z < 1 && proj.z > -1 && Math.abs(proj.x) < 1 && Math.abs(proj.y) < 1;
-    const occ = isOccluded(worldPos.clone(), camera);
+    const occ = isOccluded(worldPos.clone(), camera, sunScale);
     const distance = camera.position.distanceTo(worldPos);
     const isMajor = ['planet', 'dwarf', 'star'].includes(b.type);
     const isSelected = selectedBody?.key === b.key;

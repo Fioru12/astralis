@@ -21,6 +21,7 @@ export const COMMAND_ACTION_KEYS = [
   'reset_cam',
   'toggle_orbits',
   'toggle_labels',
+  'toggle_scale',
   'toggle_constellations',
   'toggle_theme',
   'help',
@@ -61,6 +62,7 @@ export function registerCommandActions(deps) {
         deps.ui.labels.checked = !deps.ui.labels.checked;
       }
     },
+    toggle_scale: () => deps.realScale.toggle(),
     toggle_constellations: () => {
       const visible = deps.constellationManager.toggle();
       const cb = document.getElementById('constellations');
@@ -111,6 +113,7 @@ export function registerCommandActions(deps) {
       deps.urlState.setMany({
         body: deps.getSelectedBody()?.key,
         view,
+        scale: deps.realScale.active ? 'real' : undefined,
         date: (deps.getCustomDate() || new Date()).toISOString(),
         speed: deps.ui.speed?.value,
         theme: deps.themeManager.get(),

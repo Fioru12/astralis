@@ -111,6 +111,23 @@ export const it = {
   toast_warp: 'Salto warp completato: destinazione {name}!',
   toast_route: 'Rotta impostata su {name}',
   toast_load_failed: 'Caricamento non riuscito: ricarica la pagina.',
+  scale_didactic: 'Scala didattica',
+  scale_real: 'Scala reale',
+  scale_exit: 'Torna alla scala didattica',
+  aria_scale: 'Scala delle dimensioni',
+  tip_scale_didactic: 'Pianeti ingranditi: si vedono bene ma le proporzioni non sono vere',
+  tip_scale_real: 'Dimensioni e distanze in proporzione: scopri quanto è vuoto lo spazio',
+  cmd_action_scale: 'Scala reale / didattica',
+  scale_fact_intro:
+    'I pianeti sono qui, ma troppo piccoli per vederli: i punti luminosi sono segnaposto. Scegline uno per avvicinarti.',
+  scale_fact_earth: '{name}: {km} km di diametro. Il Sole dista {n} volte il suo diametro.',
+  scale_fact_sun: 'Il Sole è largo {earths} Terre.',
+  scale_fact_planet:
+    '{name}: {km} km di diametro ({earths} Terre). Il Sole dista {n} volte il suo diametro.',
+  scale_fact_moon:
+    '{name}: {km} km di diametro ({earths} Terre). Il suo pianeta dista {n} volte il suo diametro.',
+  scale_fact_other: '{name}: {km} km di diametro.',
+  scale_unsupported: '{name} non è visibile in scala reale: torno alla scala didattica.',
   btn_distances: '📏 Distanze',
   btn_catalog: '🪐 Catalogo',
   btn_local_bubble: '🫧 Bolla Locale',

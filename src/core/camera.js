@@ -33,6 +33,9 @@ export function createCameraSystem() {
     momentumDamp: 0.92, // Inertia decay
     // Zoom constraints
     minRadius: 50,
+    minFocus: 26, // distanza minima volando verso un corpo
+    minFollow: 40, // distanza minima seguendo un corpo
+    trackBody: null, // corpo da tenere centrato (scala reale)
     maxRadius: 500000,
     // Fly
     flyPos: new THREE.Vector3(0, 200, 1400),
@@ -101,7 +104,7 @@ export function enterFollow(cam, body, setCamLabel, showHint) {
   cam.followBody = body;
   cam.mode = 'follow';
   document.exitPointerLock?.();
-  cam.followDist = Math.max(body.visualR * 10, 40);
+  cam.followDist = Math.max(body.visualR * 10, cam.minFollow);
   cam.followTheta = cam.theta;
   cam.followPhi = 1.2;
   setCamLabel('follow');
@@ -157,6 +160,34 @@ function applyMomentum(cam) {
   if (Math.abs(cam.momentumRadius) < 0.1) cam.momentumRadius = 0;
 }
 
+const _trackPos = new THREE.Vector3();
+const _trackLast = new THREE.Vector3();
+let _trackedBody = null;
+
+/**
+ * In scala reale un pianeta percorre il proprio raggio in pochi minuti: senza
+ * inseguirlo uscirebbe dall'inquadratura. Se la vista si sposta altrove smette.
+ */
+function trackMovingBody(cam) {
+  const body = cam.trackBody;
+  if (!body?.pivot?.getWorldPosition) {
+    _trackedBody = null;
+    return;
+  }
+  body.pivot.getWorldPosition(_trackPos);
+  if (_trackedBody === body && !cam.zoomTarget) {
+    if (cam.tPivot.distanceTo(_trackLast) > body.visualR * 60) {
+      cam.trackBody = null;
+      _trackedBody = null;
+      return;
+    }
+    cam.tPivot.add(_trackPos).sub(_trackLast);
+    cam.pivot.add(_trackPos).sub(_trackLast);
+  }
+  _trackedBody = body;
+  _trackLast.copy(_trackPos);
+}
+
 /**
  * Aggiorna la camera in base alla modalità (orbit / fly / follow).
  */
@@ -168,6 +199,7 @@ export function updateCamera(cam, camera, dt, keys) {
 
   if (cam.mode === 'orbit') {
     applyMomentum(cam);
+    trackMovingBody(cam);
     const moveSpeed = cam.radius * 0.005 * dt * 60;
     if (move.z || move.x) {
       _fwd.set(-Math.sin(cam.theta), 0, -Math.cos(cam.theta));
@@ -184,7 +216,7 @@ export function updateCamera(cam, camera, dt, keys) {
       if (pos) {
         cam.tRadius = cam.zoomTarget.finalRadius;
         cam.tPivot.copy(pos);
-        if (Math.abs(cam.radius - cam.tRadius) < 0.5) {
+        if (Math.abs(cam.radius - cam.tRadius) < Math.min(0.5, cam.tRadius * 0.02)) {
           cam.zoomTarget = null;
           cam.isTransitioning = false;
         }
@@ -222,7 +254,7 @@ export function updateCamera(cam, camera, dt, keys) {
     const target = fp?.getWorldPosition
       ? fp.getWorldPosition(_followTarget)
       : fp?.position || _followTarget.set(0, 0, 0);
-    const targetDist = Math.max(cam.followBody.visualR * 10, 40);
+    const targetDist = Math.max(cam.followBody.visualR * 10, cam.minFollow);
     cam.followDist += (targetDist - cam.followDist) * sp * 2;
     _offset.set(
       cam.followDist * Math.sin(cam.followPhi) * Math.cos(cam.followTheta),
@@ -232,6 +264,7 @@ export function updateCamera(cam, camera, dt, keys) {
     _offset.add(target);
     camera.position.lerp(_offset, sp * 2);
     camera.lookAt(target);
-    if (Math.abs(cam.followDist - targetDist) < 1) cam.isTransitioning = false;
+    if (Math.abs(cam.followDist - targetDist) < Math.min(1, targetDist * 0.02))
+      cam.isTransitioning = false;
   }
 }

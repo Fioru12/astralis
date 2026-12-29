@@ -84,8 +84,14 @@ describe('Minimap', () => {
 
     const dummyBodies = [
       { key: 'Sun', type: 'star', pivot: { position: { x: 0, y: 0, z: 0 } }, color: 0xffdd44 },
-      { key: 'Earth', type: 'planet', pivot: { position: { x: 30, y: 0, z: 0 } }, color: 0x5bc4cf },
-      { key: 'Mars', type: 'planet', pivot: { position: { x: 45, y: 0, z: 0 } }, color: 0xff6644 },
+      {
+        key: 'Earth',
+        type: 'planet',
+        getPos: () => ({ x: NaN, y: NaN, z: NaN }),
+        pivot: { position: { x: 80, y: 0, z: 0 } },
+        color: 0x5bc4cf,
+      },
+      { key: 'Mars', type: 'planet', pivot: { position: { x: 120, y: 0, z: 0 } }, color: 0xff6644 },
     ];
 
     minimap.render({

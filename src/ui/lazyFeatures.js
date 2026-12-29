@@ -65,11 +65,13 @@ export function createLazyFeatures(ctx) {
   }
 
   async function toggleGravitySandbox() {
+    ctx.exitRealScale?.();
     const { GravitySandbox } = await getFeature('gravity');
     (cache.gravityInstance ??= new GravitySandbox(ctx.scene)).toggle();
   }
 
   async function toggleGrandTour() {
+    ctx.exitRealScale?.(); // tappe e distanze sono pensate per la scala didattica
     const { GrandTour } = await getFeature('grandTour');
     (cache.grandTourInstance ??= new GrandTour({
       allBodies: ctx.allBodies,
@@ -182,6 +184,7 @@ export function createLazyFeatures(ctx) {
       button?.setAttribute('aria-pressed', 'false');
       return;
     }
+    ctx.exitRealScale?.();
     const tool = await getObservatory();
     const sunBody = ctx.allBodies.find((b) => b.key === 'Sun');
     tool.toggle(selectedBody, sunBody ? sunBody.pivot.position : new THREE.Vector3());
