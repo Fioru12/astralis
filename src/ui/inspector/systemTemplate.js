@@ -5,7 +5,7 @@ import { L } from './modalKit.js';
 /** HTML dell'ispettore di sistemi: intestazione, tela, barra dei pianeti. */
 export const systemTemplate = (system, currentKey) => `
       <!-- Top HUD Header -->
-      <div style="position:absolute;top:20px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center;z-index:10;pointer-events:none;">
+      <div style="position:absolute;top:20px;left:24px;right:24px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;z-index:10;pointer-events:none;">
         <div id="sysHudInfoCard" style="background:rgba(8,12,24,0.88);backdrop-filter:blur(20px);padding:12px 22px;border-radius:16px;border:1px solid rgba(91,196,207,0.35);box-shadow:0 10px 30px rgba(0,0,0,0.7);pointer-events:auto;">
           <h1 id="sysTitleEl" style="margin:0;font-size:1.35rem;font-weight:900;background:linear-gradient(135deg,#ffffff,${
             system.color
@@ -17,7 +17,7 @@ export const systemTemplate = (system, currentKey) => `
           </div>
         </div>
 
-        <div style="display:flex;align-items:center;gap:10px;pointer-events:auto;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;pointer-events:auto;">
           <select id="sysSelectorSelect" style="background:rgba(8,12,24,0.88);backdrop-filter:blur(20px);border:1px solid rgba(91,196,207,0.4);color:#5bc4cf;padding:8px 14px;border-radius:12px;cursor:pointer;font-size:12px;font-weight:700;outline:none;">
             ${Object.keys(EXTRASOLAR_SYSTEMS_DATA)
               .map(
@@ -40,7 +40,7 @@ export const systemTemplate = (system, currentKey) => `
             ${t('sys_pause')}
           </button>
 
-          <button id="sysModalCloseBtn" style="background:rgba(8,12,24,0.88);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.2);color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:18px;transition:all 0.25s;" title="${t(
+          <button id="sysModalCloseBtn" style="margin-left:auto;background:rgba(8,12,24,0.88);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.2);color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:18px;transition:all 0.25s;" title="${t(
             'sys_close_title'
           )}">✕</button>
         </div>

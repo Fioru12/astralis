@@ -8,12 +8,9 @@
 import * as THREE from 'three';
 import { t } from '../i18n/index.js';
 import { createSatelliteGalaxies } from '../data/satelliteGalaxies.js';
+import { galaxyLayout } from './inspector/galaxyLayout.js';
 import { drawGalaxyOverlay } from './inspector/galaxyOverlay.js';
-import {
-  createBackgroundStars,
-  createGalaxyMesh,
-  createGalaxyPlane,
-} from './inspector/galaxyScene.js';
+import { createBackgroundStars, createGalaxyMesh } from './inspector/galaxyScene.js';
 import { addStarFields } from './inspector/galaxyStarFields.js';
 import { galaxyTemplate } from './inspector/galaxyTemplate.js';
 import {
@@ -44,6 +41,7 @@ export class GalaxyModal {
     this.overlayCtx = null;
     this.stage = null;
     this.galaxyMesh = null;
+    this.layout = null;
     this.animationFrameId = null;
 
     this.rotationAngle = 0;
@@ -232,15 +230,27 @@ export class GalaxyModal {
     if (this.galaxyTexture) {
       this.galaxyTexture.anisotropy = this.stage.renderer.capabilities.getMaxAnisotropy();
     }
-    this.galaxyMesh = createGalaxyMesh(this.galaxyTexture, w, h);
+    this.galaxyMesh = createGalaxyMesh(this.galaxyTexture);
     this.stage.scene.add(this.galaxyMesh, createBackgroundStars(w, h));
+    this._updateLayout();
   }
 
   _handleResize() {
     if (!this.stage) return;
     this.stage.resize();
-    this.galaxyMesh.geometry.dispose();
-    this.galaxyMesh.geometry = createGalaxyPlane(window.innerWidth, window.innerHeight);
+    this._updateLayout();
+  }
+
+  /** Adatta la mappa allo spazio lasciato libero dai pannelli. */
+  _updateLayout() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const top = this.modalEl.querySelector('#galaxyHeader').getBoundingClientRect().bottom;
+    const footer = this.modalEl.querySelector('#galaxyFooter').getBoundingClientRect();
+    this.layout = galaxyLayout({ w, h, top, bottom: footer.top || h });
+    const { cy, radius } = this.layout;
+    this.galaxyMesh.scale.setScalar(radius * 2);
+    this.galaxyMesh.position.y = h / 2 - cy;
   }
 
   _startAnimation() {
@@ -252,6 +262,7 @@ export class GalaxyModal {
       }
       this.stage.render();
       drawGalaxyOverlay(this.overlayCtx, this.overlayCanvas, {
+        layout: this.layout,
         satellites: this.satelliteGalaxies,
         showSatellites: this.showSatellites,
         hoveredSat: this.hoveredSat,

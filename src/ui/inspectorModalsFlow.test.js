@@ -58,7 +58,10 @@ beforeEach(() => {
       get: (o, k) => {
         if (k in o) return o[k];
         if (k === 'fillText') return (text, x, y) => (texts.push(text), (spots[text] = { x, y }));
-        if (k === 'measureText') return (text) => ({ width: text.length * 8.5 });
+        if (k === 'measureText') {
+          // Larghezza stimata per eccesso, in base alla dimensione del carattere
+          return (text) => ({ width: text.length * parseInt(o.font.match(/\d+(?=px)/)[0]) * 0.65 });
+        }
         if (k === 'createRadialGradient') return () => gradient;
         return () => {};
       },
@@ -236,7 +239,7 @@ describe('GalaxyModal - flusso completo', () => {
     ['en', 1280, 720],
     ['it', 1920, 1080],
   ])(
-    "l'etichetta del Sistema Solare resta libera per tutta la rotazione (%s, %ix%i)",
+    'le etichette dei due segnali restano libere per tutta la rotazione (%s, %ix%i)',
     (lang, w, h) => {
       vi.stubGlobal('innerWidth', w);
       vi.stubGlobal('innerHeight', h);
@@ -259,7 +262,13 @@ describe('GalaxyModal - flusso completo', () => {
         const hit = boxes.some(
           ([bx, by, bw, bh]) => x < bx + bw && x + width > bx && y - 11 < by + bh && y + 4 > by
         );
-        if (hit) collisions.push(deg);
+        const sun = modal.redDotPos;
+        const sunOnCenterLabel =
+          sun.x + 26 > center.x &&
+          sun.x - 26 < center.x + t('gal_label_sgr').length * 8.5 &&
+          sun.y + 26 > center.y - 11 &&
+          sun.y - 26 < center.y + 4;
+        if (hit || sunOnCenterLabel) collisions.push(deg);
       }
       expect(collisions).toEqual([]);
     }

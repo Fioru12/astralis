@@ -59,6 +59,26 @@ test('apre e chiude la mappa galattica interattiva', async ({ page }) => {
   await expect(modal).toBeHidden();
 });
 
+test('mappa galattica e ispettore dei sistemi si chiudono anche dal telefono', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  await page.evaluate(() => window.openGalaxyModal());
+  const galaxy = page.locator('#galaxyInteractiveModal');
+  await expect(galaxy).toBeVisible({ timeout: 20_000 });
+  await expect(galaxy.locator('#galaxyModalClose')).toBeInViewport({ ratio: 1 });
+  await galaxy.locator('#galaxyModalClose').click();
+  await expect(galaxy).toBeHidden();
+
+  await page.evaluate(async () => {
+    const { SystemInspectorModal } = await import('/src/ui/systemModal.js');
+    new SystemInspectorModal().open('Trappist1');
+  });
+  const systems = page.locator('#systemInspectorModal');
+  await expect(systems.locator('#sysModalCloseBtn')).toBeInViewport({ ratio: 1 });
+  await systems.locator('#sysModalCloseBtn').click();
+  await expect(systems).toBeHidden();
+});
+
 test('la vista galaxy da URL attiva guida e minimappa', async ({ page }) => {
   await page.goto('/?lang=it&theme=dark&view=galaxy');
   await expect(page.locator('canvas[data-engine^="three.js"]')).toBeVisible({ timeout: 20_000 });

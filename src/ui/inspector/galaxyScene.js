@@ -4,15 +4,9 @@
  */
 
 import * as THREE from 'three';
-import { GALAXY_SIZE } from './galaxyOverlay.js';
 
-export function createGalaxyPlane(w, h) {
-  const size = Math.min(w, h) * GALAXY_SIZE;
-  return new THREE.PlaneGeometry(size, size);
-}
-
-/** Disco della galassia, sfumato verso i bordi per fondersi con lo sfondo. */
-export function createGalaxyMesh(texture, w, h) {
+/** Disco della galassia, sfumato verso i bordi. Ha lato 1: posizione e scala le dà la vista. */
+export function createGalaxyMesh(texture) {
   const material = new THREE.ShaderMaterial({
     uniforms: {
       tGalaxy: { value: texture },
@@ -40,7 +34,7 @@ export function createGalaxyMesh(texture, w, h) {
     transparent: true,
     depthWrite: false,
   });
-  return new THREE.Mesh(createGalaxyPlane(w, h), material);
+  return new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
 }
 
 /** Stelle casuali dietro la galassia. */

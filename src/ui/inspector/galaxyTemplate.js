@@ -3,7 +3,7 @@ import { t } from '../../i18n/index.js';
 /** HTML della mappa galattica: intestazione, tela, barra in basso. */
 export const galaxyTemplate = () => `
       <!-- Top HUD Header -->
-      <div style="position:absolute;top:20px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center;z-index:10;pointer-events:none;">
+      <div id="galaxyHeader" style="position:absolute;top:20px;left:24px;right:24px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;z-index:10;pointer-events:none;">
         <div style="background:rgba(8,12,24,0.85);backdrop-filter:blur(20px);padding:12px 20px;border-radius:16px;border:1px solid rgba(91,196,207,0.3);box-shadow:0 10px 30px rgba(0,0,0,0.6);pointer-events:auto;">
           <h1 style="margin:0;font-size:1.3rem;font-weight:800;background:linear-gradient(135deg,#eef2ff,#5bc4cf);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
             🌌 ${t('gal_title')}
@@ -24,7 +24,7 @@ export const galaxyTemplate = () => `
           )}">
             ${t('gal_pause')}
           </button>
-          <button id="galaxyModalClose" style="background:rgba(8,12,24,0.85);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.2);color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:18px;transition:all 0.25s;" title="${t(
+          <button id="galaxyModalClose" style="margin-left:auto;background:rgba(8,12,24,0.85);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.2);color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:18px;transition:all 0.25s;" title="${t(
             'gal_close_title'
           )}">✕</button>
         </div>
@@ -40,7 +40,7 @@ export const galaxyTemplate = () => `
       </div>
 
       <!-- Bottom Floating Action Bar -->
-      <div style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 20px;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;background:rgba(8,12,24,0.88);backdrop-filter:blur(24px);padding:10px 24px;border-radius:24px;border:1px solid rgba(91,196,207,0.35);box-shadow:0 20px 60px rgba(0,0,0,0.8), 0 0 30px rgba(91,196,207,0.2);z-index:10;pointer-events:auto;">
+      <div id="galaxyFooter" style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 20px;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;background:rgba(8,12,24,0.88);backdrop-filter:blur(24px);padding:10px 24px;border-radius:24px;border:1px solid rgba(91,196,207,0.35);box-shadow:0 20px 60px rgba(0,0,0,0.8), 0 0 30px rgba(91,196,207,0.2);z-index:10;pointer-events:auto;">
         <span style="font-size:0.82rem;white-space:nowrap;color:rgba(238,242,255,0.85);display:flex;align-items:center;gap:8px;">
           <span style="width:10px;height:10px;background:#f59e0b;border-radius:50%;box-shadow:0 0 10px #f59e0b;display:inline-block;"></span>
           <strong>${t(
