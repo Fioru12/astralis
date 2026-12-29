@@ -625,5 +625,8 @@ export const it = {
   credits_src_jpl: 'elementi orbitali, APOD, NEO',
   credits_src_hyg: 'catalogo di stelle vicine (estratto)',
   credits_src_exo: 'dati sugli esopianeti',
-  credits_src_tex: 'texture dei pianeti e della Via Lattea (ridimensionate e convertite in WebP)',
+  credits_src_tex:
+    'texture dei pianeti e del cielo stellato di sfondo (ridimensionate e convertite in WebP)',
+  credits_galaxy_note:
+    'La galassia vista dall’alto nella mappa galattica è un’illustrazione, non una fotografia: nessuna sonda ha mai ripreso la Via Lattea dall’esterno.',
 };

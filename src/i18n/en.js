@@ -610,5 +610,7 @@ export const en = {
   credits_src_jpl: 'orbital elements, APOD, NEO',
   credits_src_hyg: 'nearby star catalogue (excerpt)',
   credits_src_exo: 'exoplanet data',
-  credits_src_tex: 'planet and Milky Way textures (resized and converted to WebP)',
+  credits_src_tex: 'planet and background star field textures (resized and converted to WebP)',
+  credits_galaxy_note:
+    'The galaxy seen from above in the galactic map is an illustration, not a photograph: no probe has ever imaged the Milky Way from outside.',
 };

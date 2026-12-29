@@ -158,6 +158,9 @@ export class CreditsPage {
                 }</li>`
             ).join('')}
           </ul>
+          <p style="font-size:12px;line-height:1.6;color:rgba(228,234,248,0.6);margin:10px 0 0;">
+            ${escapeHtml(t('credits_galaxy_note'))}
+          </p>
         </section>
 
         <section style="margin-bottom:28px;">
