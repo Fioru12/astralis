@@ -14,6 +14,8 @@ const SATELLITE_NOTE_FONT = '500 10px sans-serif';
 
 const satelliteNote = (sat) => `${t('gal_cluster_label')} (${L(sat.dist)})`;
 
+const satelliteName = (sat, compact) => L(compact ? sat.shortName : sat.name);
+
 function textWidth(ctx, font, text) {
   ctx.font = font;
   return ctx.measureText(text).width;
@@ -31,7 +33,7 @@ function placeSatelliteLabels(ctx, satellites, obstacles, { bounds, compact }) {
   const placed = [];
   for (const sat of satellites) {
     const width = Math.max(
-      textWidth(ctx, SATELLITE_FONT, L(sat.name)),
+      textWidth(ctx, SATELLITE_FONT, satelliteName(sat, compact)),
       compact ? 0 : textWidth(ctx, SATELLITE_NOTE_FONT, satelliteNote(sat))
     );
     const others = satellites.filter((s) => s !== sat).map(clusterBox);
@@ -47,7 +49,12 @@ function placeSatelliteLabels(ctx, satellites, obstacles, { bounds, compact }) {
 }
 
 /** Spazio del segnale con l'alone alla massima ampiezza. */
-const beaconBox = ({ x, y }) => ({ left: x - 26, top: y - 26, right: x + 26, bottom: y + 26 });
+const beaconBox = ({ x, y }, size) => ({
+  left: x - 26 * size,
+  top: y - 26 * size,
+  right: x + 26 * size,
+  bottom: y + 26 * size,
+});
 
 function drawBeacon(ctx, { x, y }, pulse, rgb, labelColor, label, labelAt) {
   ctx.save();
@@ -204,7 +211,7 @@ function drawLabel(ctx, sat, { compact }) {
   ctx.fillStyle = sat.color;
   ctx.shadowColor = 'rgba(0, 0, 0, 0.95)';
   ctx.shadowBlur = 10;
-  ctx.fillText(L(sat.name), labelX, labelY);
+  ctx.fillText(satelliteName(sat, compact), labelX, labelY);
 
   if (!compact) {
     ctx.font = SATELLITE_NOTE_FONT;
@@ -248,33 +255,45 @@ export function drawGalaxyOverlay(
     }
 
     const pulse = 1 + Math.sin(time * 0.006) * 0.28;
-    const centerLabel = t('gal_label_sgr');
+    const beaconSize = layout.compact ? 0.6 : 1;
+    const beaconPulse = pulse * beaconSize;
+    const beaconGap = 7 + 26 * beaconSize;
+    const beaconLabel = { bounds: layout.bounds, gapX: beaconGap, gapY: beaconGap };
+    const centerLabel = layout.compact ? t('gal_label_sgr_short') : t('gal_label_sgr');
     const occupied = [
       ...forbidden,
       ...visible.map(clusterBox),
       ...placeSatelliteLabels(
         ctx,
         visible,
-        [...forbidden, beaconBox(redDotPos), beaconBox(sagittariusPos)],
+        [...forbidden, beaconBox(redDotPos, beaconSize), beaconBox(sagittariusPos, beaconSize)],
         layout
       ),
     ];
     const centerLabelAt = placeLabel(
       sagittariusPos,
       textWidth(ctx, BEACON_FONT, centerLabel),
-      [beaconBox(redDotPos), ...occupied],
-      { bounds: layout.bounds }
+      [beaconBox(redDotPos, beaconSize), ...occupied],
+      beaconLabel
     );
-    drawBeacon(ctx, sagittariusPos, pulse, '245, 158, 11', '#f59e0b', centerLabel, centerLabelAt);
+    drawBeacon(
+      ctx,
+      sagittariusPos,
+      beaconPulse,
+      '245, 158, 11',
+      '#f59e0b',
+      centerLabel,
+      centerLabelAt
+    );
 
-    const solarLabel = t('gal_label_solar');
+    const solarLabel = layout.compact ? t('gal_label_solar_short') : t('gal_label_solar');
     const solarLabelAt = placeLabel(
       redDotPos,
       textWidth(ctx, BEACON_FONT, solarLabel),
-      [beaconBox(sagittariusPos), centerLabelAt.box, ...occupied],
-      { bounds: layout.bounds }
+      [beaconBox(sagittariusPos, beaconSize), centerLabelAt.box, ...occupied],
+      beaconLabel
     );
-    drawBeacon(ctx, redDotPos, pulse, '255, 34, 68', '#ff3355', solarLabel, solarLabelAt);
+    drawBeacon(ctx, redDotPos, beaconPulse, '255, 34, 68', '#ff3355', solarLabel, solarLabelAt);
 
     visible.forEach((sat) => {
       const isHovered = hoveredSat === sat;

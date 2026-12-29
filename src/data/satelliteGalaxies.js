@@ -7,6 +7,7 @@
 export const createSatelliteGalaxies = () => [
   {
     id: 'cma_dwarf',
+    shortName: { it: 'Cane Maggiore', en: 'Canis Major' },
     name: { it: 'Galassia Nana del Cane Maggiore', en: 'Canis Major Dwarf Galaxy' },
     subtitle: {
       it: 'Galassia Nana Ellittica / Irregolare',
@@ -28,6 +29,7 @@ export const createSatelliteGalaxies = () => [
   },
   {
     id: 'sgr_dsph',
+    shortName: { it: 'Sagittario', en: 'Sagittarius' },
     name: { it: 'Galassia Nana del Sagittario', en: 'Sagittarius Dwarf Galaxy' },
     subtitle: {
       it: 'Galassia Nana Sferoidale in Fusione',
@@ -49,6 +51,7 @@ export const createSatelliteGalaxies = () => [
   },
   {
     id: 'lmc',
+    shortName: { it: 'LMC', en: 'LMC' },
     name: { it: 'Grande Nube di Magellano (LMC)', en: 'Large Magellanic Cloud (LMC)' },
     subtitle: {
       it: 'Galassia Nana Magellanica (Irregolare / Spirale)',
@@ -73,6 +76,7 @@ export const createSatelliteGalaxies = () => [
   },
   {
     id: 'smc',
+    shortName: { it: 'SMC', en: 'SMC' },
     name: { it: 'Piccola Nube di Magellano (SMC)', en: 'Small Magellanic Cloud (SMC)' },
     subtitle: { it: 'Galassia Nana Irregolare', en: 'Irregular Dwarf Galaxy' },
     dist: { it: '200.000 anni luce', en: '200,000 light-years' },
@@ -91,6 +95,7 @@ export const createSatelliteGalaxies = () => [
   },
   {
     id: 'fornax_dwarf',
+    shortName: { it: 'Fornace', en: 'Fornax' },
     name: { it: 'Galassia Nana della Fornace', en: 'Fornax Dwarf Galaxy' },
     subtitle: {
       it: 'Galassia Nana Sferoidale dell’Alone',

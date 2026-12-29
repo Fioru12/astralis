@@ -356,6 +356,8 @@ export const it = {
   gal_sgr_sub: 'Buco Nero Supermassiccio al Centro della Galassia (Via Lattea)',
   gal_sgr_eht: 'Event Horizon Telescope (EHT) • Prima Immagine Diretta (2022)',
   gal_label_sgr: 'SAGITTARIUS A (Centro Galattico)',
+  gal_label_sgr_short: 'Sgr A',
+  gal_label_solar_short: 'SOLE',
   gal_label_solar: 'SISTEMA SOLARE (TERRA)',
   sys_eyebrow: 'SCHEDA ESOPIANETA',
   gal_sgr_eyebrow: 'RADIOSORGENTE COMPATTA • BUCO NERO SUPERMASSICCIO',

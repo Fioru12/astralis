@@ -17,6 +17,7 @@ import {
   showTooltip,
 } from './inspector/modalKit.js';
 import { OrthoStage } from './inspector/orthoStage.js';
+import { systemLayout } from './inspector/systemLayout.js';
 import { drawSystemOverlay } from './inspector/systemOverlay.js';
 import { createCorona, createStar } from './inspector/systemScene.js';
 import { exoplanetBarTemplate, systemTemplate } from './inspector/systemTemplate.js';
@@ -32,6 +33,7 @@ export class SystemInspectorModal {
     this.overlayCanvas = null;
     this.overlayCtx = null;
     this.stage = null;
+    this.layout = null;
     this.animationFrameId = null;
 
     this.currentSystemKey = DEFAULT_SYSTEM;
@@ -40,7 +42,11 @@ export class SystemInspectorModal {
     this.rotationAngle = 0;
     this.showHabitableZone = true;
     this.isPaused = false;
-    this._onResize = () => this.stage?.resize();
+    this._onResize = () => {
+      if (!this.stage) return;
+      this.stage.resize();
+      this._updateLayout();
+    };
     this._onKeyDown = (e) => {
       if (e.key !== 'Escape') return;
       e.stopPropagation();
@@ -200,6 +206,24 @@ export class SystemInspectorModal {
     const { color } = this.systemData;
     this.stage.clear();
     this.stage.scene.add(createStar(color), createCorona(color));
+    this._updateLayout();
+  }
+
+  /** Adatta orbite e stella allo spazio lasciato libero dai pannelli. */
+  _updateLayout() {
+    const h = window.innerHeight;
+    const top = this.modalEl.querySelector('#sysHeader').getBoundingClientRect().bottom;
+    const footer = this.modalEl.querySelector('#sysFooter').getBoundingClientRect();
+    this.layout = systemLayout(this.systemData, {
+      w: window.innerWidth,
+      top,
+      bottom: footer.top || h,
+    });
+    const { cy, scale } = this.layout;
+    for (const mesh of this.stage.scene.children) {
+      mesh.scale.setScalar(scale);
+      mesh.position.y = h / 2 - cy;
+    }
   }
 
   _startAnimation() {
@@ -208,6 +232,7 @@ export class SystemInspectorModal {
       if (!this.isPaused) this.rotationAngle += 0.005;
       this.stage.render();
       drawSystemOverlay(this.overlayCtx, this.overlayCanvas, {
+        layout: this.layout,
         system: this.systemData,
         rotationAngle: this.rotationAngle,
         showHabitableZone: this.showHabitableZone,

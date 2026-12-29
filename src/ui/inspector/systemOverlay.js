@@ -6,27 +6,29 @@
 import { t } from '../../i18n/index.js';
 import { L, withOverlayFrame } from './modalKit.js';
 
-function drawStar(ctx, { cx, cy, time }, system) {
+function drawStar(ctx, { cx, cy, scale, compact }, time, system) {
   const pulse = 1 + Math.sin(time * 0.005) * 0.22;
   ctx.save();
   ctx.translate(cx, cy);
 
   ctx.beginPath();
-  ctx.arc(0, 0, 42 * pulse, 0, Math.PI * 2);
+  ctx.arc(0, 0, 42 * scale * pulse, 0, Math.PI * 2);
   ctx.fillStyle = `${system.color}33`;
   ctx.fill();
 
   ctx.beginPath();
-  ctx.arc(0, 0, 24 * pulse, 0, Math.PI * 2);
+  ctx.arc(0, 0, 24 * scale * pulse, 0, Math.PI * 2);
   ctx.fillStyle = `${system.color}aa`;
   ctx.fill();
 
   ctx.beginPath();
-  ctx.arc(0, 0, 10, 0, Math.PI * 2);
+  ctx.arc(0, 0, 10 * scale, 0, Math.PI * 2);
   ctx.fillStyle = '#ffffff';
   ctx.fill();
 
   ctx.restore();
+
+  if (compact) return; // il nome è già nel titolo
 
   // Central Star Text Label
   ctx.font = 'bold 13px "Space Grotesk", sans-serif';
@@ -37,9 +39,9 @@ function drawStar(ctx, { cx, cy, time }, system) {
   ctx.shadowBlur = 0;
 }
 
-function drawHabitableZone(ctx, { cx, cy }, hz) {
-  const hzInner = hz.inner;
-  const hzOuter = hz.outer;
+function drawHabitableZone(ctx, { cx, cy, scale, compact }, hz) {
+  const hzInner = hz.inner * scale;
+  const hzOuter = hz.outer * scale;
   const hzMid = (hzInner + hzOuter) / 2;
   const hzWidth = hzOuter - hzInner;
 
@@ -67,14 +69,18 @@ function drawHabitableZone(ctx, { cx, cy }, hz) {
   ctx.setLineDash([]);
   ctx.restore();
 
+  if (compact) return; // resta il pulsante in alto a dire cos'è la fascia verde
+
   // HZ Badge Label
   ctx.font = 'bold 10px sans-serif';
   ctx.fillStyle = '#10b981';
   ctx.fillText(t('sys_hz_canvas'), cx + hzInner + 10, cy - 10);
 }
 
-function drawExoplanet(ctx, { cx, cy }, { exo, idx, exoCount, rotationAngle, isHovered }) {
-  const orbitR = exo.dist;
+function drawExoplanet(ctx, layout, { exo, idx, exoCount, rotationAngle, isHovered }) {
+  const { cx, cy, planetScale, compact } = layout;
+  const orbitR = exo.dist * layout.scale;
+  const r = exo.r * planetScale;
   const orbitSpeed = 0.0003 + (exoCount - idx) * 0.0002;
   const angle = idx * ((Math.PI * 2) / exoCount) + rotationAngle * orbitSpeed * 1200;
 
@@ -96,24 +102,24 @@ function drawExoplanet(ctx, { cx, cy }, { exo, idx, exoCount, rotationAngle, isH
   ctx.translate(exo.screenX, exo.screenY);
 
   ctx.beginPath();
-  ctx.arc(0, 0, (exo.r + 6) * scale, 0, Math.PI * 2);
+  ctx.arc(0, 0, (r + 6) * scale, 0, Math.PI * 2);
   ctx.fillStyle = `${exo.color}33`;
   ctx.fill();
 
   ctx.beginPath();
-  ctx.arc(0, 0, exo.r * scale, 0, Math.PI * 2);
+  ctx.arc(0, 0, r * scale, 0, Math.PI * 2);
   ctx.fillStyle = exo.color;
   ctx.fill();
 
   // Atmosphere / Specular Highlight
   ctx.beginPath();
-  ctx.arc(-exo.r * 0.3, -exo.r * 0.3, exo.r * 0.4, 0, Math.PI * 2);
+  ctx.arc(-r * 0.3, -r * 0.3, r * 0.4, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(255,255,255,0.6)';
   ctx.fill();
 
   if (isHovered) {
     ctx.beginPath();
-    ctx.arc(0, 0, (exo.r + 14) * scale, 0, Math.PI * 2);
+    ctx.arc(0, 0, (r + 14) * scale, 0, Math.PI * 2);
     ctx.strokeStyle = exo.color;
     ctx.lineWidth = 1.5;
     ctx.setLineDash([4, 4]);
@@ -129,8 +135,8 @@ function drawExoplanet(ctx, { cx, cy }, { exo, idx, exoCount, rotationAngle, isH
   ctx.shadowColor = 'rgba(0, 0, 0, 0.95)';
   ctx.shadowBlur = 8;
   ctx.fillText(
-    `${exo.name} ${exo.habitable ? '🌿' : ''}`,
-    exo.screenX + exo.r + 6,
+    `${compact ? exo.name.split(' ').pop() : exo.name} ${exo.habitable ? '🌿' : ''}`,
+    exo.screenX + r + 6,
     exo.screenY + 4
   );
   ctx.shadowBlur = 0;
@@ -140,14 +146,14 @@ function drawExoplanet(ctx, { cx, cy }, { exo, idx, exoCount, rotationAngle, isH
 export function drawSystemOverlay(
   ctx,
   canvas,
-  { system, rotationAngle, showHabitableZone, hoveredExo }
+  { layout, system, rotationAngle, showHabitableZone, hoveredExo }
 ) {
-  withOverlayFrame(ctx, canvas, (frame) => {
-    drawStar(ctx, frame, system);
-    if (showHabitableZone) drawHabitableZone(ctx, frame, system.habitableZone);
+  withOverlayFrame(ctx, canvas, ({ time }) => {
+    drawStar(ctx, layout, time, system);
+    if (showHabitableZone) drawHabitableZone(ctx, layout, system.habitableZone);
     const exoCount = system.exoplanets.length;
     system.exoplanets.forEach((exo, idx) =>
-      drawExoplanet(ctx, frame, {
+      drawExoplanet(ctx, layout, {
         exo,
         idx,
         exoCount,

@@ -352,6 +352,8 @@ export const en = {
   gal_sgr_sub: 'Supermassive Black Hole at the Center of the Galaxy (Milky Way)',
   gal_sgr_eht: 'Event Horizon Telescope (EHT) • First Direct Image (2022)',
   gal_label_sgr: 'SAGITTARIUS A (Galactic Center)',
+  gal_label_sgr_short: 'Sgr A',
+  gal_label_solar_short: 'SUN',
   gal_label_solar: 'SOLAR SYSTEM (EARTH)',
   sys_eyebrow: 'EXOPLANET FACTSHEET',
   gal_sgr_eyebrow: 'COMPACT RADIO SOURCE • SUPERMASSIVE BLACK HOLE',

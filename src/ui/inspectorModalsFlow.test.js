@@ -238,6 +238,8 @@ describe('GalaxyModal - flusso completo', () => {
     ['it', 1024, 768],
     ['en', 1280, 720],
     ['it', 1920, 1080],
+    ['it', 390, 844],
+    ['en', 360, 640],
   ])(
     'le etichette dei due segnali restano libere per tutta la rotazione (%s, %ix%i)',
     (lang, w, h) => {
@@ -245,7 +247,11 @@ describe('GalaxyModal - flusso completo', () => {
       vi.stubGlobal('innerHeight', h);
       setLang(lang);
       const modal = openModal();
-      const label = t('gal_label_solar');
+      const compact = w < 600;
+      const nameOf = (sat) => (compact ? sat.shortName : sat.name)[lang];
+      const centerLabel = t(compact ? 'gal_label_sgr_short' : 'gal_label_sgr');
+      const halo = compact ? 16 : 26;
+      const label = t(compact ? 'gal_label_solar_short' : 'gal_label_solar');
       const width = label.length * 8.5;
       const collisions = [];
       for (let deg = 0; deg < 360; deg += 2) {
@@ -253,21 +259,21 @@ describe('GalaxyModal - flusso completo', () => {
         nextFrame();
         const { x, y } = spots[label];
         const boxes = modal.satelliteGalaxies.map((s) => [s.screenX - 30, s.screenY - 30, 60, 60]);
-        const center = spots[t('gal_label_sgr')];
-        boxes.push([center.x, center.y - 11, t('gal_label_sgr').length * 8.5, 15]);
+        const center = spots[centerLabel];
+        boxes.push([center.x, center.y - 11, centerLabel.length * 8.5, 15]);
         for (const sat of modal.satelliteGalaxies) {
-          const at = spots[sat.name[lang]];
-          boxes.push([at.x, at.y - 10, sat.name[lang].length * 8.5, 14]);
+          const at = spots[nameOf(sat)];
+          boxes.push([at.x, at.y - 10, nameOf(sat).length * 8.5, 14]);
         }
         const hit = boxes.some(
           ([bx, by, bw, bh]) => x < bx + bw && x + width > bx && y - 11 < by + bh && y + 4 > by
         );
         const sun = modal.redDotPos;
         const sunOnCenterLabel =
-          sun.x + 26 > center.x &&
-          sun.x - 26 < center.x + t('gal_label_sgr').length * 8.5 &&
-          sun.y + 26 > center.y - 11 &&
-          sun.y - 26 < center.y + 4;
+          sun.x + halo > center.x &&
+          sun.x - halo < center.x + centerLabel.length * 8.5 &&
+          sun.y + halo > center.y - 11 &&
+          sun.y - halo < center.y + 4;
         if (hit || sunOnCenterLabel) collisions.push(deg);
       }
       expect(collisions).toEqual([]);

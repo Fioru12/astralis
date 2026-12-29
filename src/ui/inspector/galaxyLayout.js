@@ -29,8 +29,8 @@ export function galaxyLayout({ w, h, top, bottom }) {
     radius,
     orbitRadius: (ratio) => radius * (INNER_ORBIT + (ratio - INNER_ORBIT) * squeeze),
     bounds: { left: EDGE, right: w - EDGE },
-    /** Sul telefono non c'è posto per la seconda riga delle scritte. */
-    compact: w < 600,
+    /** Con poco spazio: nomi brevi su una riga e segnali più piccoli. */
+    compact: w < 600 || radius < 130,
     /** Zone dove una scritta non si leggerebbe: sotto i pannelli o fuori dallo schermo. */
     forbidden: [
       { left: -far, right: far, top: -far, bottom: top },

@@ -5,7 +5,7 @@ import { L } from './modalKit.js';
 /** HTML dell'ispettore di sistemi: intestazione, tela, barra dei pianeti. */
 export const systemTemplate = (system, currentKey) => `
       <!-- Top HUD Header -->
-      <div style="position:absolute;top:20px;left:24px;right:24px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;z-index:10;pointer-events:none;">
+      <div id="sysHeader" style="position:absolute;top:20px;left:24px;right:24px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;z-index:10;pointer-events:none;">
         <div id="sysHudInfoCard" style="background:rgba(8,12,24,0.88);backdrop-filter:blur(20px);padding:12px 22px;border-radius:16px;border:1px solid rgba(91,196,207,0.35);box-shadow:0 10px 30px rgba(0,0,0,0.7);pointer-events:auto;">
           <h1 id="sysTitleEl" style="margin:0;font-size:1.35rem;font-weight:900;background:linear-gradient(135deg,#ffffff,${
             system.color
@@ -56,7 +56,7 @@ export const systemTemplate = (system, currentKey) => `
       </div>
 
       <!-- Bottom Floating Exoplanet Bar -->
-      <div style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(8,12,24,0.90);backdrop-filter:blur(24px);padding:10px 20px;border-radius:999px;border:1px solid rgba(91,196,207,0.35);box-shadow:0 20px 60px rgba(0,0,0,0.8);z-index:10;pointer-events:auto;max-width:92vw;overflow-x:auto;">
+      <div id="sysFooter" style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(8,12,24,0.90);backdrop-filter:blur(24px);padding:10px 20px;border-radius:999px;border:1px solid rgba(91,196,207,0.35);box-shadow:0 20px 60px rgba(0,0,0,0.8);z-index:10;pointer-events:auto;max-width:92vw;overflow-x:auto;">
         <span style="font-size:0.8rem;color:rgba(238,242,255,0.65);font-weight:700;margin-right:4px;">${t(
           'sys_exoplanets'
         )}</span>
