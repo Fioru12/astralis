@@ -41,6 +41,13 @@ export class SystemInspectorModal {
     this.showHabitableZone = true;
     this.isPaused = false;
     this._onResize = () => this.stage?.resize();
+    this._onKeyDown = (e) => {
+      if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      // Chiude prima l'eventuale scheda del pianeta, poi la vista.
+      if (this.exoplanetModalEl) this._closeExoplanetModal();
+      else this.close();
+    };
   }
 
   open(systemKey = DEFAULT_SYSTEM) {
@@ -54,6 +61,7 @@ export class SystemInspectorModal {
     this._buildModal();
     this._initStage();
     this._startAnimation();
+    document.addEventListener('keydown', this._onKeyDown, true);
   }
 
   loadSystem(systemKey) {
@@ -69,6 +77,7 @@ export class SystemInspectorModal {
     this.isOpen = false;
     cancelAnimationFrame(this.animationFrameId);
     window.removeEventListener('resize', this._onResize);
+    document.removeEventListener('keydown', this._onKeyDown, true);
     this._closeExoplanetModal();
     this.stage?.dispose();
     this.stage = null;

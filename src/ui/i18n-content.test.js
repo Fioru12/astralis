@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { QUESTIONS } from './quiz.js';
 import { MISSIONS } from './missions.js';
@@ -83,5 +84,24 @@ describe('bilingual content', () => {
     for (const key of enKeys) {
       expect(itKeys.has(key), `missing IT key: ${key}`).toBe(true);
     }
+  });
+});
+
+describe('ortografia italiana', () => {
+  it('non mancano apostrofi davanti a vocale', () => {
+    const files = [
+      'src/i18n/it.js',
+      'src/data/extrasolarSystems.js',
+      'src/data/satelliteGalaxies.js',
+      'src/data/celestialData.js',
+      'src/ui/quiz.js',
+      'src/ui/missions.js',
+    ];
+    const missing = files.flatMap(
+      (f) =>
+        readFileSync(f, 'utf8').match(/\b(?:d?all|dell|nell|sull|coll|l|d) [aeiouàèéìòùh]\w+/gi) ||
+        []
+    );
+    expect(missing).toEqual([]);
   });
 });

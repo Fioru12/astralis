@@ -13,7 +13,7 @@ const template = (exo, systemName) => `
             <div style="font-size:0.75rem;letter-spacing:1px;font-weight:800;color:${
               exo.color
             };text-transform:uppercase;margin-bottom:4px;">
-              EXOPLANET FACTSHEET • ${systemName}
+              ${t('sys_eyebrow')} • ${systemName}
             </div>
             <h2 style="margin:0;font-size:1.7rem;font-weight:900;background:linear-gradient(135deg,#ffffff,${
               exo.color

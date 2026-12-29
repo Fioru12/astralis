@@ -195,15 +195,8 @@ export function drawGalaxyOverlay(
     Object.assign(redDotPos, toScreen(0.85, radius * 0.54));
 
     const pulse = 1 + Math.sin(time * 0.006) * 0.28;
-    drawBeacon(
-      ctx,
-      sagittariusPos,
-      pulse,
-      '245, 158, 11',
-      '#f59e0b',
-      'SAGITTARIUS A (Centro Galattico)'
-    );
-    drawBeacon(ctx, redDotPos, pulse, '255, 34, 68', '#ff3355', 'SISTEMA SOLARE (TERRA)');
+    drawBeacon(ctx, sagittariusPos, pulse, '245, 158, 11', '#f59e0b', t('gal_label_sgr'));
+    drawBeacon(ctx, redDotPos, pulse, '255, 34, 68', '#ff3355', t('gal_label_solar'));
 
     if (!showSatellites) return;
     satellites.forEach((sat) => {

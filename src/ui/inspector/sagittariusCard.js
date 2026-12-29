@@ -7,7 +7,7 @@ const template = () => `
         <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;">
           <div>
             <div style="font-size:0.75rem;letter-spacing:1px;font-weight:800;color:#f59e0b;text-transform:uppercase;margin-bottom:4px;">
-              COMPACT RADIO SOURCE • SUPERMASSIVE BLACK HOLE
+              ${t('gal_sgr_eyebrow')}
             </div>
             <h2 style="margin:0;font-size:1.8rem;font-weight:900;background:linear-gradient(135deg,#ffffff,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
               SAGITTARIUS A (Sgr A)
@@ -35,7 +35,7 @@ const template = () => `
             <div style="font-size:0.75rem;color:rgba(238,242,255,0.6);text-transform:uppercase;font-weight:600;">${t(
               'gal_sgr_mass'
             )}</div>
-            <div style="font-size:1.05rem;font-weight:800;color:#f59e0b;margin-top:2px;">4,154,000 M☉</div>
+            <div style="font-size:1.05rem;font-weight:800;color:#f59e0b;margin-top:2px;">${t('gal_sgr_mass_val')}</div>
             <div style="font-size:0.72rem;color:rgba(238,242,255,0.45);">(~8.26 × 10³⁶ kg)</div>
           </div>
           <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:12px 16px;">
@@ -45,7 +45,7 @@ const template = () => `
             <div style="font-size:1.05rem;font-weight:800;color:#5bc4cf;margin-top:2px;">${t(
               'gal_sgr_dist_val'
             )}</div>
-            <div style="font-size:0.72rem;color:rgba(238,242,255,0.45);">(8,188 parsec)</div>
+            <div style="font-size:0.72rem;color:rgba(238,242,255,0.45);">${t('gal_sgr_dist_note')}</div>
           </div>
           <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:12px 16px;">
             <div style="font-size:0.75rem;color:rgba(238,242,255,0.6);text-transform:uppercase;font-weight:600;">${t(
@@ -54,7 +54,7 @@ const template = () => `
             <div style="font-size:1.05rem;font-weight:800;color:#a78bfa;margin-top:2px;">${t(
               'gal_sgr_schw_val'
             )}</div>
-            <div style="font-size:0.72rem;color:rgba(238,242,255,0.45);">(~0.08 AU / < Mercurio)</div>
+            <div style="font-size:0.72rem;color:rgba(238,242,255,0.45);">${t('gal_sgr_schw_note')}</div>
           </div>
           <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:12px 16px;">
             <div style="font-size:0.75rem;color:rgba(238,242,255,0.6);text-transform:uppercase;font-weight:600;">${t(
@@ -63,7 +63,7 @@ const template = () => `
             <div style="font-size:1.05rem;font-weight:800;color:#eef2ff;margin-top:2px;">${t(
               'gal_sgr_const_val'
             )}</div>
-            <div style="font-size:0.72rem;color:rgba(238,242,255,0.45);">(AR 17h 45m / Dec -29°)</div>
+            <div style="font-size:0.72rem;color:rgba(238,242,255,0.45);">${t('gal_sgr_const_note')}</div>
           </div>
         </div>
 

@@ -7,7 +7,7 @@
 export const createSatelliteGalaxies = () => [
   {
     id: 'cma_dwarf',
-    name: { it: 'Galassia Nano del Cane Maggiore', en: 'Canis Major Dwarf Galaxy' },
+    name: { it: 'Galassia Nana del Cane Maggiore', en: 'Canis Major Dwarf Galaxy' },
     subtitle: {
       it: 'Galassia Nana Ellittica / Irregolare',
       en: 'Elliptical / Irregular Dwarf Galaxy',
@@ -28,12 +28,12 @@ export const createSatelliteGalaxies = () => [
   },
   {
     id: 'sgr_dsph',
-    name: { it: 'Galassia Nano del Sagittario', en: 'Sagittarius Dwarf Galaxy' },
+    name: { it: 'Galassia Nana del Sagittario', en: 'Sagittarius Dwarf Galaxy' },
     subtitle: {
-      it: 'Galassia Nano Sferoidale in Fusione',
+      it: 'Galassia Nana Sferoidale in Fusione',
       en: 'Merging Spheroidal Dwarf Galaxy',
     },
-    dist: { it: '70.000 anni luce', en: '70.000 light-years' },
+    dist: { it: '70.000 anni luce', en: '70,000 light-years' },
     stars: { it: '~1 Miliardo di stelle', en: '~1 Billion stars' },
     mass: '~4 × 10⁸ M☉',
     color: '#ec4899',
@@ -54,7 +54,7 @@ export const createSatelliteGalaxies = () => [
       it: 'Galassia Nana Magellanica (Irregolare / Spirale)',
       en: 'Magellanic Dwarf Galaxy (Irregular / Spiral)',
     },
-    dist: { it: '163.000 anni luce', en: '163.000 light-years' },
+    dist: { it: '163.000 anni luce', en: '163,000 light-years' },
     stars: { it: '~10 Miliardi di stelle', en: '~10 Billion stars' },
     mass: {
       it: '~1.38 × 10¹¹ M☉ (10% della Via Lattea)',
@@ -75,7 +75,7 @@ export const createSatelliteGalaxies = () => [
     id: 'smc',
     name: { it: 'Piccola Nube di Magellano (SMC)', en: 'Small Magellanic Cloud (SMC)' },
     subtitle: { it: 'Galassia Nana Irregolare', en: 'Irregular Dwarf Galaxy' },
-    dist: { it: '200.000 anni luce', en: '200.000 light-years' },
+    dist: { it: '200.000 anni luce', en: '200,000 light-years' },
     stars: { it: '~3 Miliardi di stelle', en: '~3 Billion stars' },
     mass: '~6.5 × 10⁹ M☉',
     color: '#a855f7',
@@ -91,12 +91,12 @@ export const createSatelliteGalaxies = () => [
   },
   {
     id: 'fornax_dwarf',
-    name: { it: 'Galassia Nano della Fornace', en: 'Fornax Dwarf Galaxy' },
+    name: { it: 'Galassia Nana della Fornace', en: 'Fornax Dwarf Galaxy' },
     subtitle: {
-      it: 'Galassia Nano Sferoidale dell Alone',
+      it: 'Galassia Nana Sferoidale dell’Alone',
       en: 'Spheroidal Dwarf Galaxy of the Halo',
     },
-    dist: { it: '460.000 anni luce', en: '460.000 light-years' },
+    dist: { it: '460.000 anni luce', en: '460,000 light-years' },
     stars: { it: '~200 Milioni di stelle', en: '~200 Million stars' },
     mass: '~1.6 × 10⁸ M☉',
     color: '#10b981',
@@ -106,7 +106,7 @@ export const createSatelliteGalaxies = () => [
     screenY: 0,
     r: 25,
     details: {
-      it: 'Galassia sferoidale situata nell alone galattico esterno. Contiene ben 6 ammassi globulari propri ed un inusuale popolazione di stelle ricche di metalli.',
+      it: 'Galassia sferoidale situata nell’alone galattico esterno. Contiene ben 6 ammassi globulari propri ed un’inusuale popolazione di stelle ricche di metalli.',
       en: 'Spheroidal galaxy in the outer galactic halo. It holds 6 of its own globular clusters and an unusual population of metal-rich stars.',
     },
   },

@@ -351,6 +351,14 @@ export const en = {
   gal_sat_close: 'Close Factsheet',
   gal_sgr_sub: 'Supermassive Black Hole at the Center of the Galaxy (Milky Way)',
   gal_sgr_eht: 'Event Horizon Telescope (EHT) • First Direct Image (2022)',
+  gal_label_sgr: 'SAGITTARIUS A (Galactic Center)',
+  gal_label_solar: 'SOLAR SYSTEM (EARTH)',
+  sys_eyebrow: 'EXOPLANET FACTSHEET',
+  gal_sgr_eyebrow: 'COMPACT RADIO SOURCE • SUPERMASSIVE BLACK HOLE',
+  gal_sgr_mass_val: '4,154,000 M☉',
+  gal_sgr_dist_note: '(8,188 parsecs)',
+  gal_sgr_schw_note: '(~0.08 AU, smaller than Mercury’s orbit)',
+  gal_sgr_const_note: '(RA 17h 45m / Dec −29°)',
   gal_sgr_eht_sub:
     'A dark shadow surrounded by the glowing ring of matter accelerated to relativistic speeds.',
   gal_sgr_mass: 'Estimated Mass',
@@ -364,7 +372,7 @@ export const en = {
   gal_sgr_p1:
     'is the supermassive black hole at the exact gravitational center of our galaxy, the Milky Way. It holds a mass equivalent to more than 4 million Suns packed into a volume smaller than Mercury’s orbit.',
   gal_sgr_p2:
-    'Around Sagittarius A swarms a dense cluster of stars (the so-called S stars), like star S2 rushing at over 7,000 km/s (3% of light speed) at its perichron. On 12 May 2022 the Event Horizon Telescope (EHT) collaboration published the historic first direct image of the glowing gas ring around its event horizon.',
+    'Around Sagittarius A swarms a dense cluster of stars (the so-called S stars), like star S2 rushing at over 7,000 km/s (3% of light speed) at its pericenter. On 12 May 2022 the Event Horizon Telescope (EHT) collaboration published the historic first direct image of the glowing gas ring around its event horizon.',
   gal_sgr_ok: 'Got it',
   info_type: 'Type',
   info_host_distance: 'Distance from host star',

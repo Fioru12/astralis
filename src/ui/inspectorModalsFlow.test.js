@@ -154,6 +154,24 @@ describe('SystemInspectorModal - flusso completo', () => {
     expect($('#exoplanetDetailModal')).toBeNull();
   });
 
+  it("Esc chiude prima la scheda, poi la vista, e non raggiunge il resto dell'app", () => {
+    const appHandler = vi.fn();
+    document.addEventListener('keydown', appHandler);
+    const esc = () =>
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    const modal = openModal('Trappist1');
+    click('.sys-exo-bar-btn');
+    esc();
+    expect(modal.exoplanetModalEl).toBeNull();
+    expect(modal.isOpen).toBe(true);
+    esc();
+    expect(modal.isOpen).toBe(false);
+    expect(appHandler).not.toHaveBeenCalled();
+    esc();
+    expect(appHandler).toHaveBeenCalledOnce();
+    document.removeEventListener('keydown', appHandler);
+  });
+
   it('chiudendo libera WebGL, animazione e ridimensionamento', () => {
     const modal = openModal('Trappist1');
     const { renderer } = modal.stage;
@@ -199,6 +217,15 @@ describe('GalaxyModal - flusso completo', () => {
     } finally {
       delete globalThis.__slowTexture;
     }
+  });
+
+  it('in inglese non restano scritte italiane', () => {
+    setLang('en');
+    openModal();
+    click('#hudSgrBtn');
+    const all = [...texts, document.body.textContent].join(' ');
+    expect(all).toContain('SOLAR SYSTEM (EARTH)');
+    expect(all).not.toMatch(/SISTEMA|Centro|Mercurio|Galassia|anni luce/);
   });
 
   it('la pausa ferma la rotazione', () => {

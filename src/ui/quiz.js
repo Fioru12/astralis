@@ -7,7 +7,7 @@ const L = (localized) => localized?.[getLang()] ?? localized?.it;
 
 export const QUESTIONS = [
   {
-    q: { it: 'Pianeta piu grande?', en: 'Largest planet?' },
+    q: { it: 'Pianeta più grande?', en: 'Largest planet?' },
     options: {
       it: ['Saturno', 'Giove', 'Nettuno', 'Urano'],
       en: ['Saturn', 'Jupiter', 'Neptune', 'Uranus'],
@@ -22,7 +22,7 @@ export const QUESTIONS = [
     explain: { it: '88 giorni terrestri.', en: '88 Earth days.' },
   },
   {
-    q: { it: 'Pianeta con rotazione piu lenta?', en: 'Slowest-spinning planet?' },
+    q: { it: 'Pianeta con rotazione più lenta?', en: 'Slowest-spinning planet?' },
     options: {
       it: ['Giove', 'Saturno', 'Venere', 'Mercurio'],
       en: ['Jupiter', 'Saturn', 'Venus', 'Mercury'],
@@ -37,7 +37,10 @@ export const QUESTIONS = [
     explain: { it: 'Oltre 95 lune confermate.', en: 'Over 95 confirmed moons.' },
   },
   {
-    q: { it: 'Corpo piu grande fascia asteroidi?', en: 'Largest body in the asteroid belt?' },
+    q: {
+      it: 'Corpo più grande della fascia degli asteroidi?',
+      en: 'Largest body in the asteroid belt?',
+    },
     options: {
       it: ['Vesta', 'Cerere', 'Pallade', 'Hygea'],
       en: ['Vesta', 'Ceres', 'Pallas', 'Hygiea'],
@@ -67,7 +70,7 @@ export const QUESTIONS = [
       en: ['0.84 lb', '1.3 lb', '2.2 lb', '5.1 lb'],
     },
     correct: 0,
-    explain: { it: '38% gravita terrestre.', en: "38% of Earth's gravity." },
+    explain: { it: '38% della gravità terrestre.', en: "38% of Earth's gravity." },
   },
   {
     q: { it: 'Periodo rivoluzione Plutone?', en: "Pluto's orbital period?" },

@@ -294,7 +294,7 @@ const SPLASH_STAGES = [
   {
     pct: 100,
     msg: { it: 'Benvenuto in Astralis', en: 'Almost ready...' },
-    sub: { it: 'Premi un tasto per iniziare', en: 'Preparing the universe' },
+    sub: { it: 'Premi un tasto per iniziare', en: 'Press any key to start' },
   },
 ];
 

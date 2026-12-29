@@ -66,7 +66,7 @@ export const EXTRASOLAR_SYSTEMS_DATA = {
         r: 6,
         type: 'rocky_warm',
         desc: {
-          it: 'Pianeta leggero sul bordo interno della zona abitabile, con masse d acqua volatile in superficie.',
+          it: 'Pianeta leggero sul bordo interno della zona abitabile, con masse d’acqua volatile in superficie.',
           en: 'Light planet on the inner edge of the habitable zone, with volatile water masses on its surface.',
         },
       },
@@ -84,7 +84,7 @@ export const EXTRASOLAR_SYSTEMS_DATA = {
         habitable: true,
         type: 'ocean_habitable',
         desc: {
-          it: '👑 Il candidato principe per la vita! Dimensioni quasi terrestri, mantello roccioso e probabili oceani d acqua liquida con atmosfera protettiva.',
+          it: '👑 Il candidato principe per la vita! Dimensioni quasi terrestri, mantello roccioso e probabili oceani d’acqua liquida con atmosfera protettiva.',
           en: '👑 The prime candidate for life! Near-Earth size, rocky mantle and likely liquid-water oceans with a protective atmosphere.',
         },
       },
@@ -102,7 +102,7 @@ export const EXTRASOLAR_SYSTEMS_DATA = {
         habitable: true,
         type: 'ice_habitable',
         desc: {
-          it: 'Pianeta ricco d acqua nella zona abitabile esterna, coperto da calotte glaciali e oceani sotterranei liquidi.',
+          it: 'Pianeta ricco d’acqua nella zona abitabile esterna, coperto da calotte glaciali e oceani sotterranei liquidi.',
           en: 'Water-rich planet in the outer habitable zone, covered by ice caps and liquid subsurface oceans.',
         },
       },
@@ -191,7 +191,7 @@ export const EXTRASOLAR_SYSTEMS_DATA = {
         habitable: true,
         type: 'ocean_habitable',
         desc: {
-          it: '🌿 Mondo roccioso terrestre situato esattamente al centro della Zona Abitabile di Proxima Centauri! Riceve il 65% dell irraggiamento della Terra.',
+          it: '🌿 Mondo roccioso terrestre situato esattamente al centro della Zona Abitabile di Proxima Centauri! Riceve il 65% dell’irraggiamento della Terra.',
           en: '🌿 Rocky Earth-like world right at the center of Proxima Centauri’s habitable zone! It receives 65% of Earth’s irradiation.',
         },
       },
@@ -258,7 +258,7 @@ export const EXTRASOLAR_SYSTEMS_DATA = {
         r: 8,
         type: 'rocky_hot',
         desc: {
-          it: 'Super-Terra rocciosa su un orbita stretta attorno alla stella ospite.',
+          it: 'Super-Terra rocciosa su un’orbita stretta attorno alla stella ospite.',
           en: 'Rocky super-Earth on a tight orbit around the host star.',
         },
       },
@@ -310,7 +310,7 @@ export const EXTRASOLAR_SYSTEMS_DATA = {
         habitable: true,
         type: 'earth_twin',
         desc: {
-          it: '💎 STORICO: La primissima Terra Gemella confermata nella zona abitabile di un altra stella! Ha un raggio identico al 117% della Terra.',
+          it: '💎 STORICO: La primissima Terra Gemella confermata nella zona abitabile di un’altra stella! Ha un raggio identico al 117% della Terra.',
           en: '💎 HISTORIC: the very first confirmed Earth twin in another star’s habitable zone! Its radius is 117% of Earth’s.',
         },
       },
@@ -391,7 +391,7 @@ export const EXTRASOLAR_SYSTEMS_DATA = {
         habitable: true,
         type: 'ocean_habitable',
         desc: {
-          it: '🌿 Uno dei migliori candidati per la vita! Ross 128 è una stella inattiva priva di brillamenti letali, proteggendo l atmosfera di Ross 128 b.',
+          it: '🌿 Uno dei migliori candidati per la vita! Ross 128 è una stella inattiva priva di brillamenti letali, proteggendo l’atmosfera di Ross 128 b.',
           en: '🌿 One of the best candidates for life! Ross 128 is a quiet star with no lethal flares, protecting Ross 128 b’s atmosphere.',
         },
       },
@@ -441,7 +441,7 @@ export const EXTRASOLAR_SYSTEMS_DATA = {
         r: 8,
         type: 'rocky_warm',
         desc: {
-          it: 'Super-Terra intermedia su un orbita circolare stazionaria.',
+          it: 'Super-Terra intermedia su un’orbita circolare stazionaria.',
           en: 'Intermediate super-Earth on a stable circular orbit.',
         },
       },
