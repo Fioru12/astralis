@@ -105,8 +105,12 @@ test('avvia un volo spaziale e lo interrompe dal cockpit', async ({ page }) => {
   await modal.locator('#stLaunchBtn').click();
   const cockpit = page.locator('#flightCockpitOverlay');
   await expect(cockpit).toBeVisible({ timeout: 15000 });
-  await cockpit.locator('#cockpitAbortBtn').click();
+  // Il volo dura pochi secondi: su una macchina lenta click() aspetterebbe che il
+  // pulsante sia stabile fino all'arrivo, quando il cockpit non c'è più.
+  await cockpit.locator('#cockpitAbortBtn').dispatchEvent('click');
   await expect(cockpit).toBeHidden();
+  // Interrotto davvero: all'arrivo si aprirebbe la scheda di Marte.
+  await expect(page.locator('#infoPanel')).not.toHaveClass(/visible/);
 });
 
 test('apre preset viste, shortcut e cambia tema da tastiera', async ({ page }) => {
