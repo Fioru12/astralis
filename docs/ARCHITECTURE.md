@@ -61,7 +61,7 @@ Rispetto alle sorgenti JPG/PNG, le texture trasferite sono diminuite di circa il
 Il chunk three-vendor è isolato con `codeSplitting.groups` (Vite 8 / Rolldown):
 il precedente `manualChunks` a funzione infilava il core di three in bodies-modules
 con import circolare, invalidando la cache di three a ogni modifica. I budget sono
-verificati da `npm run check:bundle` (three < 600 KiB, index < 350 KiB).
+verificati da `npm run check:bundle` (three < 600 KiB, index < 330 KiB).
 
 ## Accuratezza e coordinate
 
@@ -116,6 +116,6 @@ dalla build).
 - La suite end-to-end copre avvio, ricerca, impostazioni, mobile, mappa galattica,
   confronto, osservatorio, quiz e time travel; missioni, missioni spaziali e WebXR
   sono coperti da test dedicati (vedi `tests/e2e/extended-flows.spec.js`).
-- `src/utils/dispose.js` centralizza il rilascio GPU per le scene dinamiche
-  (osservatorio, modali, galassia, sandbox); il loop principale riusa un unico
+- Le scene dinamiche (osservatorio, modali, galassia, sandbox) rilasciano da sole
+  le proprie risorse GPU alla chiusura; il loop principale riusa un unico
   renderer e gestisce il context-loss con ricaricamento.

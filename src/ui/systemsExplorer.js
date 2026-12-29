@@ -5,7 +5,7 @@
  */
 
 import { escapeHtml } from '../utils/sanitize.js';
-import { getLang } from '../i18n/index.js';
+import { getLang, t } from '../i18n/index.js';
 import { soundManager } from '../core/soundManager.js';
 import { toast } from './toast.js';
 
@@ -389,9 +389,9 @@ export class SystemsExplorer {
       } else {
         this.onWarpJump(starBody);
       }
-      toast.success(`Salto Warp completato: destinazione ${sysName}!`, 3500);
+      toast.success(t('toast_warp', { name: sysName }), 3500);
     } else {
-      toast.info(`Rotta impostata su ${sysName}`);
+      toast.info(t('toast_route', { name: sysName }));
     }
   }
 }

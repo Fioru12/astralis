@@ -117,16 +117,13 @@ Visit `http://localhost:5000` to test the production build.
 
 ```
 src/
-├── main.js              (~1360 lines: composition and render loop)
-├── style.css            (Styling)
-├── bodies/
-│   ├── creator.js       (Planet/moon creation)
-│   ├── sun.js
-│   └── data.js          (Orbital data)
-└── utils/
-    ├── kepler.js        (Orbital mechanics)
-    ├── textureLoader.js (Async texture loading)
-    └── tests/           (Unit tests)
+├── main.js      (composition and render loop)
+├── bodies/      (planets, moons, belts, comets, stars)
+├── core/        (camera, controls, shaders, post-processing, time)
+├── data/        (celestial, stellar and exoplanet data)
+├── i18n/        (Italian and English dictionaries)
+├── ui/          (panels, modals, HUD)
+└── utils/       (Kepler solver, texture loader, helpers)
 ```
 
 ## Key Files to Edit

@@ -26,15 +26,15 @@ npm run serve-dist       # Preview production build locally
 
 ## 📂 Key Files
 
-| File                         | Purpose                                      |
-| ---------------------------- | -------------------------------------------- |
-| `src/main.js`                | Core render loop & scene setup (2100+ lines) |
-| `src/bodies/creator.js`      | Planet/moon creation                         |
-| `src/bodies/data.js`         | Orbital and physical data                    |
-| `src/utils/kepler.js`        | Orbital mechanics calculations               |
-| `src/utils/textureLoader.js` | Async texture loading                        |
-| `package.json`               | Dependencies & scripts                       |
-| `vite.config.js`             | Build configuration                          |
+| File                          | Purpose                        |
+| ----------------------------- | ------------------------------ |
+| `src/main.js`                 | Core render loop & scene setup |
+| `src/bodies/planetBuilder.js` | Planet/moon creation           |
+| `src/data/celestialData.js`   | Orbital and physical data      |
+| `src/utils/kepler.js`         | Orbital mechanics calculations |
+| `src/utils/textureLoader.js`  | Async texture loading          |
+| `package.json`                | Dependencies & scripts         |
+| `vite.config.js`              | Build configuration            |
 
 ## 📖 Documentation
 

@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { DEG } from '../utils/constants.js';
 import { toast } from '../ui/toast.js';
+import { t } from '../i18n/index.js';
 
 const BRIGHT_STARS = [
   { name: 'Sirio', ra: 6.752, dec: -16.716, mag: -1.46, color: 0xaaccff },
@@ -172,7 +173,7 @@ export class Observatory {
     this.camera.lookAt(obsPos.x, obsPos.y + surfaceHeight, obsPos.z - 1);
     this.yaw = 0;
     this.pitch = 0;
-    toast.success('Sei su ' + this.locationLabel + '!', 4000);
+    toast.success(t('toast_observatory_on', { name: this.locationLabel }), 4000);
   }
 
   exit() {
@@ -198,7 +199,7 @@ export class Observatory {
       this.camera.updateProjectionMatrix();
       this.originalCameraState = null;
     }
-    toast.info('Modalita osservatorio disattivata');
+    toast.info(t('toast_observatory_off'));
   }
 
   update(dt, sunPos) {

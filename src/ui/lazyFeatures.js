@@ -14,7 +14,7 @@
 import * as THREE from 'three';
 import { TimeTravel } from './timeTravel.js';
 import { toast } from './toast.js';
-import { getLang } from '../i18n/index.js';
+import { getLang, t } from '../i18n/index.js';
 import { getBodyLabel } from '../data/celestialData.js';
 
 const defaultImporters = {
@@ -126,9 +126,7 @@ export function createLazyFeatures(ctx) {
         ctx.setCamLabel('star');
         ctx.selectBody(targetStar);
         toast.info(
-          `Salto Iperspaziale completato: ${
-            getBodyLabel(targetStar, getLang()) || targetStar.name
-          }`,
+          t('toast_jump', { name: getBodyLabel(targetStar, getLang()) || targetStar.name }),
           4000
         );
         if (sysKey && sysKey !== 'SolarSystem') {
@@ -180,7 +178,7 @@ export function createLazyFeatures(ctx) {
     const selectedBody = ctx.getSelectedBody();
     if (!selectedBody || !['planet', 'dwarf'].includes(selectedBody.type)) {
       if (observatory?.active) observatory.exit();
-      else toast.warning('Seleziona prima un pianeta per atterrare!');
+      else toast.warning(t('toast_pick_planet'));
       button?.setAttribute('aria-pressed', 'false');
       return;
     }

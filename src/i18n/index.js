@@ -12,6 +12,9 @@ let currentLang = 'it';
 const listeners = new Set();
 
 export function detectLang() {
+  // ?lang= vale da subito, anche per la schermata di caricamento.
+  const fromUrl = new URLSearchParams(globalThis.location?.search || '').get('lang');
+  if (fromUrl && Object.hasOwn(locales, fromUrl)) return fromUrl;
   const stored = localStorage.getItem(STORAGE_KEY);
   if (stored && locales[stored]) return stored;
   const browser = (navigator.language || 'it').slice(0, 2).toLowerCase();

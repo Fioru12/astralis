@@ -8,13 +8,17 @@ export default defineConfig({
   test: {
     exclude: [...configDefaults.exclude, 'tests/e2e/**'],
     coverage: {
-      // Pavimento verificato il 15/11/2026 (55.1/48.7/57.3/56.4): alzarlo solo
+      // Tutti i sorgenti, anche quelli che nessun test importa (es. main.js):
+      // altrimenti la percentuale sembra più alta di quella reale.
+      include: ['src/**/*.js'],
+      // Pavimento verificato il 29/12/2026 (35.3/30.1/38.7/36.4). È più basso
+      // del precedente (54) solo perché ora conta tutti i file: alzarlo
       // aggiungendo test, mai abbassarlo per far passare la CI.
       thresholds: {
-        statements: 54,
-        branches: 47,
-        functions: 56,
-        lines: 55,
+        statements: 35,
+        branches: 29,
+        functions: 38,
+        lines: 36,
       },
     },
   },

@@ -18,7 +18,6 @@ import { createStarfield, updateStarfieldParallax, setMilkyWayVisible } from './
 import { create3DSpiralGalaxy } from './core/spiralGalaxy.js';
 import { setupControls } from './core/controls.js';
 import { rebuildOrbits } from './core/orbits.js';
-// (state.js - funzioni utilitarie non usate direttamente)
 
 import { createUIRefs, showHint, setCamLabel, timeMultiplier, speedText } from './ui/manager.js';
 import { initTooltips } from './ui/tooltip.js';
@@ -35,7 +34,6 @@ import { setupTabs } from './ui/tabs.js';
 import { setupGlobalSearch } from './ui/search.js';
 import { createNavGrid, setNavGridVisible } from './core/navGrid.js';
 import { createGalaxySectors } from './core/galaxyGrid.js';
-import { GalaxyModal } from './ui/galaxyModal.js';
 
 import {
   COMETS,
@@ -617,11 +615,7 @@ function zoomToStar(starKey) {
   CAM.mode = 'orbit';
   CAM.followBody = null;
   setCamLabel(ui, 'star');
-  showHint(
-    ui,
-    `Star system: ${getBodyLabel(star, getLang())}. WASD/Arrows to navigate.`,
-    hintTimerRef
-  );
+  showHint(ui, t('hint_star_system', { name: getBodyLabel(star, getLang()) }), hintTimerRef);
   if (galaxyMapMode) {
     galaxyMapMode = false;
     if (ui.galaxyMapBtn) ui.galaxyMapBtn.textContent = t('galaxy_map');
@@ -749,22 +743,35 @@ function toggleLocalBubble() {
   }
 }
 
-const galaxyModal = new GalaxyModal({
-  onEnterSolarSystem: () => {
-    exitFly();
-    CAM.tRadius = 900;
-    CAM.tTheta = 0.9;
-    CAM.tPhi = 1.05;
-    CAM.tPivot.set(0, 0, 0);
-    CAM.followBody = null;
-    selectedBody = allBodies.find((b) => b.key === 'Sun') || null;
-    if (galaxyMapMode) toggleGalaxyMap();
-    showHint(ui, t('welcome_sun'), hintTimerRef);
-  },
-});
+// Caricata alla prima apertura: è un renderer 3D a sé (~46 KiB).
+let galaxyModalPromise = null;
+async function openGalaxyModal() {
+  try {
+    galaxyModalPromise ??= import('./ui/galaxyModal.js').then(
+      ({ GalaxyModal }) =>
+        new GalaxyModal({
+          onEnterSolarSystem: () => {
+            exitFly();
+            CAM.tRadius = 900;
+            CAM.tTheta = 0.9;
+            CAM.tPhi = 1.05;
+            CAM.tPivot.set(0, 0, 0);
+            CAM.followBody = null;
+            selectedBody = allBodies.find((b) => b.key === 'Sun') || null;
+            if (galaxyMapMode) toggleGalaxyMap();
+            showHint(ui, t('welcome_sun'), hintTimerRef);
+          },
+        })
+    );
+    (await galaxyModalPromise).open();
+  } catch {
+    galaxyModalPromise = null; // consente di riprovare
+    toast.warning(t('toast_load_failed'));
+  }
+}
 
-if (ui.galaxyMapBtn) ui.galaxyMapBtn.onclick = () => galaxyModal.open();
-window.openGalaxyModal = () => galaxyModal.open();
+if (ui.galaxyMapBtn) ui.galaxyMapBtn.onclick = () => void openGalaxyModal();
+window.openGalaxyModal = () => void openGalaxyModal();
 if (ui.localBubbleBtn) ui.localBubbleBtn.onclick = () => toggleLocalBubble();
 
 // Toggle sectors visibility
@@ -1483,7 +1490,7 @@ function animate() {
     // Log SOLO il primo errore identico (non cascata) e continua il rendering
     if (!animate._lastErr || animate._lastErr !== err.message) {
       animate._lastErr = err.message;
-      toast.warning('Un dettaglio grafico non è disponibile: l’esplorazione continua.');
+      toast.warning(t('toast_render_error'));
     }
   }
 }
@@ -1532,7 +1539,7 @@ function startApp() {
   commandPalette.registerActions({
     toggle_habitable_zone: () => {
       const isVis = habitableZoneManager.toggle();
-      toast.info(isVis ? 'Zona Abitabile: Visibile' : 'Zona Abitabile: Nascosta');
+      toast.info(t(isVis ? 'toast_habitable_on' : 'toast_habitable_off'));
     },
     space_travel: () => {
       travelCalc.openModal();
@@ -1577,14 +1584,14 @@ function startApp() {
   if (constCheckbox) {
     constCheckbox.addEventListener('change', (e) => {
       constellationManager.setVisible(e.target.checked);
-      toast.info(e.target.checked ? 'Costellazioni visibili' : 'Costellazioni nascoste');
+      toast.info(t(e.target.checked ? 'toast_const_on' : 'toast_const_off'));
     });
   }
   const minimapCheckbox = document.getElementById('minimapToggle');
   if (minimapCheckbox) {
     minimapCheckbox.addEventListener('change', (e) => {
       minimap.setVisible(e.target.checked);
-      toast.info(e.target.checked ? 'Radar minimappa attivo' : 'Radar minimappa nascosto');
+      toast.info(t(e.target.checked ? 'toast_minimap_on' : 'toast_minimap_off'));
     });
   }
   const initialQuality = settingsPanel.getQuality();
@@ -1600,7 +1607,7 @@ function startApp() {
     applyGraphicsQuality(level);
     if (settingsPanel.getQuality() === 'auto') {
       const labels = { low: 'Bassa', medium: 'Media', high: 'Alta', ultra: 'Ultra' };
-      toast.info(`Qualità dinamica adattata: ${labels[level] || level}`, 2500);
+      toast.info(t('toast_quality_adapted', { level: labels[level] || level }), 2500);
     }
   });
   if (hud.el) hud.el.style.display = settingsPanel.shouldShowFPS() ? 'flex' : 'none';
@@ -1633,7 +1640,7 @@ function startApp() {
   if (ui.creditsBtn)
     ui.creditsBtn.onclick = () => {
       void toggleCredits();
-      toast.info('Credits & About');
+      toast.info(t('credits_title'));
     };
   if (ui.settingsBtn)
     ui.settingsBtn.onclick = () => {

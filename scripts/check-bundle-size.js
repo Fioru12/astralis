@@ -7,8 +7,8 @@ const limits = [
   // ~524 KiB, senza più import circolari dai chunk applicativi.
   { pattern: /^three-vendor-.*\.js$/, maxBytes: 600 * 1024, label: 'Three.js vendor' },
   // Bundle app sincrono (lazy features già code-splittate in chunk async):
-  // ~306 KiB dopo la rimozione del vecchio manualChunks a funzione.
-  { pattern: /^index-.*\.js$/, maxBytes: 350 * 1024, label: 'App bundle' },
+  // ~313 KiB dopo aver reso pigra anche la vista galattica.
+  { pattern: /^index-.*\.js$/, maxBytes: 330 * 1024, label: 'App bundle' },
 ];
 
 const files = readdirSync(assetDirectory);
