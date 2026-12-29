@@ -10,12 +10,16 @@ const supported = /\.(png|jpe?g|tga)$/i;
 const publicDir = path.resolve('public');
 const publicSources = ['milky_way_topdown.jpg'];
 
+// Lo sfondo copre tutto il cielo: a 2048 px e bassa qualità mostrava i blocchi.
+const overrides = { '8k_stars_milky_way': { width: 4096, quality: 90 } };
+
 async function convertFile(file) {
   const input = path.join(sourceDir, file);
   const base = path.parse(file).name;
+  const { width = 2048, quality = 82 } = overrides[base] || {};
   await sharp(input)
-    .resize({ width: 2048, withoutEnlargement: true })
-    .webp({ quality: 82, effort: 5 })
+    .resize({ width, withoutEnlargement: true })
+    .webp({ quality, effort: 5 })
     .toFile(path.join(outputDir, `${base}.webp`));
   return file;
 }

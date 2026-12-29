@@ -15,7 +15,7 @@ npm run convert-textures
 Lo script `convert_textures.js`:
 
 - legge JPG, JPEG e PNG dalla cartella sorgente;
-- ridimensiona ogni immagine a un massimo di 2048 px senza ingrandire file piccoli;
+- ridimensiona ogni immagine a un massimo di 2048 px (4096 per la Via Lattea) senza ingrandire file piccoli;
 - esporta WebP con qualità 82;
 - attende il completamento di tutti i file e restituisce un codice di errore se una conversione fallisce.
 

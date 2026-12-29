@@ -5,6 +5,30 @@ import { BRAND } from '../core/brand.js';
 import { getLang, t } from '../i18n/index.js';
 import { escapeHtml } from '../utils/sanitize.js';
 
+// CC BY / CC BY-SA richiedono autore, link alla licenza e indicazione delle modifiche.
+export const DATA_SOURCES = [
+  { name: 'NASA/JPL', url: 'https://ssd.jpl.nasa.gov/', key: 'credits_src_jpl' },
+  {
+    name: 'HYG Database',
+    url: 'https://www.astronexus.com/projects/hyg',
+    key: 'credits_src_hyg',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  {
+    name: 'NASA Exoplanet Archive',
+    url: 'https://exoplanetarchive.ipac.caltech.edu/',
+    key: 'credits_src_exo',
+  },
+  {
+    name: 'Solar System Scope',
+    url: 'https://www.solarsystemscope.com/textures/',
+    key: 'credits_src_tex',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+];
+
 export class CreditsPage {
   constructor() {
     this.panel = null;
@@ -125,10 +149,14 @@ export class CreditsPage {
             t('credits_data') || 'Data Sources'
           )}</h3>
           <ul style="font-size:13px;line-height:1.8;color:rgba(228,234,248,0.8);margin:0;padding-left:20px;">
-            <li><strong>NASA/JPL</strong> - Orbital elements, APOD, NEO</li>
-            <li><strong>HYG Database</strong> - Nearby stars catalog</li>
-            <li><strong>NASA Exoplanet Archive</strong> - Exoplanet data</li>
-            <li><strong>Solar System Scope</strong> - Planetary textures</li>
+            ${DATA_SOURCES.map(
+              (src) =>
+                `<li><a href="${src.url}" target="_blank" rel="noopener noreferrer" style="color:#5bc4cf;font-weight:700;">${src.name}</a> – ${escapeHtml(t(src.key))}${
+                  src.license
+                    ? ` (<a href="${src.licenseUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;">${src.license}</a>)`
+                    : ''
+                }</li>`
+            ).join('')}
           </ul>
         </section>
 
@@ -149,10 +177,7 @@ export class CreditsPage {
             t('credits_license') || 'License'
           )}</h3>
           <p style="font-size:13px;line-height:1.7;color:rgba(228,234,248,0.8);margin:0;">
-            ${escapeHtml(
-              t('credits_license_text') ||
-                'Open source under MIT License. Dati NASA di pubblico dominio.'
-            )}
+            ${escapeHtml(t('credits_license_text'))}
           </p>
         </section>
 

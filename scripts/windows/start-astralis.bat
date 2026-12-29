@@ -1,8 +1,6 @@
 @echo off
 REM ASTRALIS Dev Server Launcher
-REM Avvia Vite senza mostrare il terminale
+REM Avvia Vite in una finestra ridotta a icona; il browser lo apre Vite.
 
-cd /d "%~dp0"
-start /min "" cmd /c "npm run dev"
-timeout /t 2 /nobreak
-start http://localhost:5173/
+cd /d "%~dp0..\.."
+start "ASTRALIS" /min cmd /c "npm run dev"

@@ -53,36 +53,34 @@ function makePlanetMesh(radius, texPath, color, key, bodyType) {
         float c = hash(i + vec2(0.0,1.0)); float d = hash(i + vec2(1.0,1.0));
         return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
       }
-      vec3 proceduralNight(vec2 uv) {
-        float cityLights = 0.0;
-        for (int i = 0; i < 5; i++) {
-          float scale = float(i + 1) * 8.0;
-          vec2 offset = vec2(float(i) * 0.17, float(i) * 0.13);
-          cityLights += noise(uv * scale + offset) * 0.2;
-        }
-        float coast = noise(uv * 3.0 + 1.5);
-        cityLights *= smoothstep(0.3, 0.7, coast);
-        cityLights = clamp(cityLights, 0.0, 1.0);
-        vec3 warm = vec3(1.0, 0.75, 0.35);
-        vec3 cool = vec3(0.6, 0.8, 1.0);
-        vec3 nightColor = mix(cool, warm, cityLights * 0.7 + 0.3);
-        nightColor *= cityLights * 0.5 + 0.05;
-        return nightColor;
+      // Luci notturne stilizzate: punti fitti e piccoli, solo sulle terre emerse
+      // e raggruppati in regioni. Non rappresentano città reali.
+      float cityLights(vec2 uv, float land) {
+        float lat = abs(uv.y - 0.5) * 2.0;
+        float region = smoothstep(0.5, 0.72, noise(uv * vec2(36.0, 18.0) + 1.5));
+        float spots = smoothstep(0.72, 0.95, noise(uv * vec2(900.0, 450.0)));
+        return region * spots * land * (1.0 - smoothstep(0.62, 0.78, lat));
       }
       void main() {
-        vec3 normal = normalize(vNormal);
         vec3 worldNormal = normalize(vWorldNormal);
-        float ndotl = dot(worldNormal, normalize(sunDirection));
+        vec3 sunDir = normalize(sunDirection);
+        float ndotl = dot(worldNormal, sunDir);
         float dayFactor = smoothstep(-0.15, 0.25, ndotl);
         vec3 dayColor = texture2D(dayTexture, vUv).rgb;
-        vec3 nightColor = proceduralNight(vUv);
+        // La texture arriva decodificata (lineare): le soglie mare/terra sono in sRGB.
+        vec3 srgb = pow(dayColor, vec3(1.0 / 2.2));
+        float ocean = 1.0 - smoothstep(0.18, 0.33, max(srgb.r, srgb.g) - srgb.b * 0.42);
+        vec3 nightColor = dayColor * vec3(0.035, 0.05, 0.09)
+          + vec3(1.0, 0.72, 0.36) * cityLights(vUv, 1.0 - ocean) * 0.9;
+        // Riflesso e bordo dipendono dalla vista: tutto in spazio camera.
+        vec3 viewNormal = normalize(vNormal);
         vec3 viewDir = normalize(-vPosition);
-        vec3 reflected = reflect(-normalize(sunDirection), worldNormal);
-        float ocean = 1.0 - smoothstep(0.18, 0.33, max(dayColor.r, dayColor.g) - dayColor.b * 0.42);
-        float specular = pow(max(0.0, dot(reflected, viewDir)), 72.0) * ocean * 0.75;
+        vec3 viewSun = normalize((viewMatrix * vec4(sunDir, 0.0)).xyz);
+        float specular =
+          pow(max(0.0, dot(reflect(-viewSun, viewNormal), viewDir)), 72.0) * ocean * 0.35;
         vec3 specColor = vec3(0.72, 0.9, 1.0) * specular;
         vec3 finalColor = mix(nightColor, dayColor + specColor, dayFactor);
-        float limb = pow(1.0 - max(0.0, dot(viewDir, worldNormal)), 4.0);
+        float limb = pow(1.0 - max(0.0, dot(viewDir, viewNormal)), 4.0);
         finalColor += vec3(0.10, 0.34, 0.85) * limb * dayFactor * 0.45;
         gl_FragColor = vec4(finalColor, 1.0);
       }

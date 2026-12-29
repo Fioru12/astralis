@@ -5,9 +5,9 @@ Documento aggiornato ad agosto 2026. Descrive il codice realmente presente nel r
 ## Stack
 
 - JavaScript ES modules
-- Three.js 0.170 per scena e rendering WebGL/WebXR
+- Three.js 0.187 per scena e rendering WebGL/WebXR
 - Vite 8 con minificazione OXC per sviluppo e build
-- Vitest 4 + jsdom per test unitari e Playwright per i flussi end-to-end
+- Vitest 5 + jsdom per test unitari e Playwright per i flussi end-to-end
 - CSS senza framework
 
 ## Struttura

@@ -21,6 +21,7 @@ import { rebuildOrbits } from './core/orbits.js';
 // (state.js - funzioni utilitarie non usate direttamente)
 
 import { createUIRefs, showHint, setCamLabel, timeMultiplier, speedText } from './ui/manager.js';
+import { initTooltips } from './ui/tooltip.js';
 import { setupInfoPanel, showInfo } from './ui/infoPanel.js';
 import {
   buildInventory,
@@ -191,6 +192,8 @@ mwTex.minFilter = THREE.LinearFilter;
 mwTex.magFilter = THREE.LinearFilter;
 mwTex.generateMipmaps = false;
 scene.background = mwTex;
+// Texture molto scura: con i colori convertiti correttamente sarebbe quasi invisibile.
+scene.backgroundIntensity = 8;
 
 const { composer, bloomPass, outlinePass } = setupPostProcessing(renderer, scene, camera);
 
@@ -1559,11 +1562,10 @@ function startApp() {
     }
   });
   toast.init();
-  window.addEventListener('offline', () =>
-    toast.warning('Sei offline: le risorse già visitate restano disponibili.')
-  );
-  window.addEventListener('online', () => toast.success('Connessione ripristinata.', 1800));
+  window.addEventListener('offline', () => toast.warning(t('toast_offline')));
+  window.addEventListener('online', () => toast.success(t('toast_online'), 1800));
   settingsPanel.init();
+  initTooltips();
   applyI18nToDOM();
   ui.viewExplore?.addEventListener('click', () => applyViewMode('explore'));
   ui.viewCinema?.addEventListener('click', () => applyViewMode('cinema'));

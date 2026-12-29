@@ -1459,7 +1459,8 @@ export const NEARBY_STARS = [
   },
   {
     key: 'Teegarden',
-    label: "Teegarden's Star",
+    label: 'Stella di Teegarden',
+    labelEn: "Teegarden's Star",
     icon: '⭐',
     color: 0xff6644,
     radius: 2.4,
@@ -1474,7 +1475,8 @@ export const NEARBY_STARS = [
   },
   {
     key: 'Luyten',
-    label: "Luyten's Star",
+    label: 'Stella di Luyten',
+    labelEn: "Luyten's Star",
     icon: '⭐',
     color: 0xff8866,
     radius: 2.6,

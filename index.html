@@ -24,6 +24,12 @@
       content="Esplora il cosmo, un'orbita alla volta. Visualizzatore 3D con orbite kepleriane reali e 40+ corpi celesti."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://fioru12.github.io/astralis/" />
+    <meta property="og:image" content="https://fioru12.github.io/astralis/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ASTRALIS: il Sistema Solare in 3D nel browser" />
+    <meta name="twitter:image" content="https://fioru12.github.io/astralis/og-image.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ASTRALIS - Sistema Solare 3D" />
     <meta
@@ -39,6 +45,7 @@
       role="status"
       aria-live="polite"
       aria-label="Caricamento di Astralis"
+      data-i18n-aria="aria_loading"
       style="
         position: fixed;
         inset: 0;
@@ -90,6 +97,7 @@
         ASTRALIS
       </div>
       <div
+        data-i18n="brand_tagline"
         style="
           font-size: 12px;
           color: rgba(255, 255, 255, 0.4);
@@ -176,7 +184,9 @@
           id="spaceTravelQuickBtn"
           class="icon-btn"
           data-tooltip="Simulatore Viaggio Spaziale"
+          data-i18n-tooltip="tip_travel"
           aria-label="Viaggio Spaziale"
+          data-i18n-aria="tip_travel"
         >
           🚀
         </button>
@@ -184,7 +194,9 @@
           id="cmdPaletteQuickBtn"
           class="icon-btn"
           data-tooltip="Ricerca Rapida & Comandi (Ctrl+K)"
+          data-i18n-tooltip="tip_palette"
           aria-label="Command Palette"
+          data-i18n-aria="tip_palette"
         >
           🔍
         </button>
@@ -192,6 +204,7 @@
           id="settingsBtn"
           class="icon-btn"
           data-tooltip="Impostazioni"
+          data-i18n-tooltip="tip_settings"
           aria-label="Apri impostazioni"
           data-i18n-aria="settings_open"
         >
@@ -214,22 +227,36 @@
           <button
             id="toggle"
             data-tooltip="Metti in pausa o riprendi la simulazione"
+            data-i18n-tooltip="tip_pause"
             data-i18n="pause"
           >
             ⏸ Pausa
           </button>
-          <button id="now" data-tooltip="Torna al momento presente" data-i18n="now">
+          <button
+            id="now"
+            data-tooltip="Torna al momento presente"
+            data-i18n-tooltip="tip_now"
+            data-i18n="now"
+          >
             ⏱ Adesso
           </button>
         </div>
-        <div class="quick-explore" aria-label="Scorciatoie per iniziare">
+        <div
+          class="quick-explore"
+          aria-label="Scorciatoie per iniziare"
+          data-i18n-aria="aria_quick_start"
+        >
           <span data-i18n="start_from">Inizia da</span>
           <button id="quickEarth" data-i18n="earth">Terra</button>
           <button id="quickSun" data-i18n="sun">Sole</button>
           <button id="quickRandom" data-i18n="surprise_me">Sorprendimi</button>
         </div>
         <div class="row speed-row">
-          <span class="speed-label" data-tooltip="Velocità della simulazione temporale"
+          <span
+            class="speed-label"
+            data-tooltip="Velocità della simulazione temporale"
+            data-i18n-tooltip="tip_speed"
+            data-i18n="speed_label"
             >⏱️ Tempo</span
           >
           <input
@@ -240,24 +267,59 @@
             step="0.01"
             value="0"
             data-tooltip="Regola la velocità del tempo"
+            data-i18n-tooltip="tip_speed_range"
           />
           <span class="pill" id="speedLabel">1x</span>
         </div>
         <div class="row">
-          <button id="yearBack" class="btn-compact" data-tooltip="Indietro di 1 anno">◀ -1</button>
-          <button id="yearFwd" class="btn-compact" data-tooltip="Avanti di 1 anno">+1 ▶</button>
-          <button id="decBack" class="btn-compact" data-tooltip="Indietro di 10 anni">◀ -10</button>
-          <button id="decFwd" class="btn-compact" data-tooltip="Avanti di 10 anni">+10 ▶</button>
+          <button
+            id="yearBack"
+            class="btn-compact"
+            data-tooltip="Indietro di 1 anno"
+            data-i18n-tooltip="tip_year_back"
+          >
+            ◀ -1
+          </button>
+          <button
+            id="yearFwd"
+            class="btn-compact"
+            data-tooltip="Avanti di 1 anno"
+            data-i18n-tooltip="tip_year_fwd"
+          >
+            +1 ▶
+          </button>
+          <button
+            id="decBack"
+            class="btn-compact"
+            data-tooltip="Indietro di 10 anni"
+            data-i18n-tooltip="tip_dec_back"
+          >
+            ◀ -10
+          </button>
+          <button
+            id="decFwd"
+            class="btn-compact"
+            data-tooltip="Avanti di 10 anni"
+            data-i18n-tooltip="tip_dec_fwd"
+          >
+            +10 ▶
+          </button>
         </div>
       </div>
 
       <!-- Tab: Vista -->
       <div class="tab-content" id="tab-vista">
-        <div class="view-modes" role="group" aria-label="Modalità di visualizzazione">
+        <div
+          class="view-modes"
+          role="group"
+          aria-label="Modalità di visualizzazione"
+          data-i18n-aria="aria_view_modes"
+        >
           <button
             id="viewExplore"
             class="active"
             data-tooltip="Bilancia orientamento e informazioni"
+            data-i18n-tooltip="tip_view_explore"
             data-i18n="view_explore"
           >
             Esplora
@@ -265,6 +327,7 @@
           <button
             id="viewCinema"
             data-tooltip="Riduce gli elementi tecnici per osservare la scena"
+            data-i18n-tooltip="tip_view_cinema"
             data-i18n="view_cinema"
           >
             Cinema
@@ -272,6 +335,7 @@
           <button
             id="viewScience"
             data-tooltip="Mostra tutti gli elementi orbitali disponibili"
+            data-i18n-tooltip="tip_view_science"
             data-i18n="view_science"
           >
             Scienza
@@ -281,19 +345,24 @@
           <button
             id="resetCam"
             data-tooltip="Ripristina la vista iniziale della camera"
+            data-i18n-tooltip="tip_reset_cam"
             data-i18n="reset_cam"
           >
             🎯 Reset Camera
           </button>
         </div>
         <div class="row">
-          <label data-tooltip="Mostra o nascondi le orbite dei pianeti"
+          <label
+            data-tooltip="Mostra o nascondi le orbite dei pianeti"
+            data-i18n-tooltip="tip_orbits"
             ><input id="orbits" type="checkbox" checked />
             <span data-i18n="show_orbits">Mostra Orbite</span></label
           >
         </div>
         <div class="row">
-          <label data-tooltip="Mostra o nascondi i nomi dei corpi celesti"
+          <label
+            data-tooltip="Mostra o nascondi i nomi dei corpi celesti"
+            data-i18n-tooltip="tip_labels"
             ><input id="labels" type="checkbox" checked />
             <span data-i18n="show_labels">Mostra Etichette</span></label
           >
@@ -301,12 +370,15 @@
         <div class="row">
           <label
             data-tooltip="Mostra o nascondi le linee delle costellazioni e gli oggetti dello spazio profondo"
+            data-i18n-tooltip="tip_constellations"
             ><input id="constellations" type="checkbox" />
             <span data-i18n="show_constellations">Mostra Costellazioni</span></label
           >
         </div>
         <div class="row">
-          <label data-tooltip="Mostra o nascondi il Radar Minimappa orbitale (M)"
+          <label
+            data-tooltip="Mostra o nascondi il Radar Minimappa orbitale (M)"
+            data-i18n-tooltip="tip_minimap"
             ><input id="minimapToggle" type="checkbox" checked />
             <span data-i18n="show_minimap">Radar Minimappa</span></label
           >
@@ -328,6 +400,7 @@
               font-weight: 700;
             "
             data-tooltip="Esplora tutti i sistemi stellari ed esopianeti alieni"
+            data-i18n-tooltip="tip_systems"
             data-i18n="star_systems"
           >
             🌌 Mondi Alieni
@@ -335,6 +408,7 @@
           <button
             id="inventoryToggle"
             data-tooltip="Elenco dei corpi del sistema solare con la distanza in tempo reale"
+            data-i18n-tooltip="tip_distances"
             data-i18n="btn_distances"
           >
             📏 Distanze
@@ -342,6 +416,7 @@
           <button
             id="menuToggle"
             data-tooltip="Sfoglia il catalogo completo di stelle, pianeti e lune"
+            data-i18n-tooltip="tip_catalog"
             data-i18n="btn_catalog"
           >
             🪐 Catalogo
@@ -351,6 +426,7 @@
           <button
             id="localBubbleBtn"
             data-tooltip="Visualizza la Bolla Locale in 3D con le posizioni reali delle stelle"
+            data-i18n-tooltip="tip_local_bubble"
             data-i18n="btn_local_bubble"
           >
             🫧 Bolla Locale
@@ -359,6 +435,7 @@
             id="galaxyMapBtn"
             aria-pressed="false"
             data-tooltip="Visualizza la mappa delle stelle vicine con le hyperlanes"
+            data-i18n-tooltip="tip_galaxy_map"
             data-i18n="galaxy_map"
           >
             🌌 Mappa Galattica
@@ -367,6 +444,7 @@
             id="observatoryBtn"
             aria-pressed="false"
             data-tooltip="Atterra su un pianeta (seleziona prima un pianeta, poi premi O)"
+            data-i18n-tooltip="tip_observatory"
             data-i18n="btn_observatory"
           >
             🔭 Osservatorio
@@ -376,6 +454,7 @@
           <button
             id="missionsBtn"
             data-tooltip="Obiettivi di esplorazione con punti esperienza e badge"
+            data-i18n-tooltip="tip_goals"
             data-i18n="btn_goals"
           >
             🏆 Obiettivi
@@ -383,6 +462,7 @@
           <button
             id="spaceMissionsBtn"
             data-tooltip="Missioni spaziali reali (Voyager, Webb, ecc.)"
+            data-i18n-tooltip="tip_real_missions"
             data-i18n="btn_real_missions"
           >
             🛰️ Missioni reali
@@ -390,22 +470,25 @@
           <button
             id="quizBtn"
             data-tooltip="Metti alla prova le tue conoscenze sul cosmo"
+            data-i18n-tooltip="tip_quiz"
             data-i18n="quiz_button"
           >
             🎓 Quiz
           </button>
+        </div>
+        <div class="row">
           <button
             id="timeTravelBtn"
             data-tooltip="Esplora date ed eventi astronomici"
+            data-i18n-tooltip="tip_timetravel"
             data-i18n="timetravel_button"
           >
             ⏰ Tempo
           </button>
-        </div>
-        <div class="row">
           <button
             id="grandTourBtn"
             data-tooltip="Avvia il viaggio cinematico guidato attraverso il sistema solare"
+            data-i18n-tooltip="tip_grand_tour"
             data-i18n="grand_tour"
           >
             🎬 Grand Tour
@@ -413,13 +496,17 @@
           <button
             id="compareBtn"
             data-tooltip="Confronta due corpi celesti fianco a fianco"
+            data-i18n-tooltip="tip_compare"
             data-i18n="btn_compare"
           >
             ⚖️ Confronta
           </button>
+        </div>
+        <div class="row">
           <button
             id="creditsBtn"
             data-tooltip="Informazioni sul progetto e crediti"
+            data-i18n-tooltip="tip_credits"
             data-i18n="btn_credits"
           >
             ℹ️ Crediti
@@ -429,8 +516,12 @@
 
       <!-- Hint accorciata -->
       <p class="hint">
-        <kbd>W</kbd> avanti · <kbd>S</kbd> indietro · <kbd>A/D</kbd> laterali · Scroll zoom ·
-        <kbd>O</kbd> osservatorio · <kbd>X</kbd> obiettivi · <kbd>P</kbd> impostazioni
+        <kbd>W</kbd> <span data-i18n="hint_fwd">avanti</span> · <kbd>S</kbd>
+        <span data-i18n="hint_back">indietro</span> · <kbd>A/D</kbd>
+        <span data-i18n="hint_side">laterali</span> · Scroll zoom · <kbd>O</kbd>
+        <span data-i18n="hint_obs">osservatorio</span> · <kbd>X</kbd>
+        <span data-i18n="hint_goals">obiettivi</span> · <kbd>P</kbd>
+        <span data-i18n="hint_settings">impostazioni</span>
       </p>
     </div>
 
@@ -464,6 +555,7 @@
       id="inventoryPanel"
       role="region"
       aria-label="Distanze dei corpi celesti"
+      data-i18n-aria="aria_distances"
       style="
         position: fixed;
         top: 50%;
@@ -496,10 +588,13 @@
           border-bottom: 1px solid rgba(255, 255, 255, 0.07);
         "
       >
-        <span style="font-size: 13px; font-weight: 700; color: #5bc4cf">📏 Distanze</span>
+        <span style="font-size: 13px; font-weight: 700; color: #5bc4cf" data-i18n="btn_distances"
+          >📏 Distanze</span
+        >
         <button
           id="inventoryClose"
-          aria-label="Chiudi inventario"
+          aria-label="Chiudi distanze"
+          data-i18n-aria="aria_close_distances"
           style="
             background: none;
             border: none;
@@ -517,6 +612,7 @@
           type="text"
           id="inventorySearch"
           placeholder="Cerca corpo celeste..."
+          data-i18n-placeholder="ph_body"
           style="
             width: 100%;
             padding: 6px 10px;
@@ -551,7 +647,9 @@
     >
       <div class="menu-header">
         <h3 id="celestialMenuTitle">🌌 Oggetti Celesti</h3>
-        <button id="menuClose" aria-label="Chiudi catalogo">✕</button>
+        <button id="menuClose" aria-label="Chiudi catalogo" data-i18n-aria="aria_close_catalog">
+          ✕
+        </button>
       </div>
       <div class="menu-content" id="menuContent"></div>
     </div>
@@ -564,25 +662,47 @@
       aria-labelledby="galaxyGuideTitle"
     >
       <div class="guide-header">
-        <h3 id="galaxyGuideTitle">🗺️ Mappa Galattica</h3>
-        <button id="guideClose" aria-label="Chiudi guida galattica">✕</button>
+        <h3 id="galaxyGuideTitle" data-i18n="galaxy_map">🗺️ Mappa Galattica</h3>
+        <button
+          id="guideClose"
+          aria-label="Chiudi guida galattica"
+          data-i18n-aria="aria_close_guide"
+        >
+          ✕
+        </button>
       </div>
       <div class="guide-content">
-        <p><strong>Sistema Solare</strong> al centro (giallo)</p>
-        <p><strong>Stelle vicine</strong> (punti colorati)</p>
-        <p><strong>Hyperlanes</strong> (linee blu tra stelle)</p>
-        <p><strong>Click su stella</strong> per zoomare</p>
         <p>
-          <strong>W</strong> avanti · <strong>S</strong> indietro · <strong>A/D</strong> laterali ·
-          Frecce equivalenti
+          <strong data-i18n="guide_sol">Sistema Solare</strong>
+          <span data-i18n="guide_sol_d">al centro (giallo)</span>
         </p>
-        <p><strong>Scroll</strong> per zoom in/out</p>
+        <p>
+          <strong data-i18n="guide_stars">Stelle vicine</strong>
+          <span data-i18n="guide_stars_d">(punti colorati)</span>
+        </p>
+        <p>
+          <strong>Hyperlanes</strong> <span data-i18n="guide_lanes_d">(linee blu tra stelle)</span>
+        </p>
+        <p>
+          <strong data-i18n="guide_click">Clic su una stella</strong>
+          <span data-i18n="guide_click_d">per avvicinarti</span>
+        </p>
+        <p>
+          <strong>W</strong> <span data-i18n="hint_fwd">avanti</span> · <strong>S</strong>
+          <span data-i18n="hint_back">indietro</span> · <strong>A/D</strong>
+          <span data-i18n="hint_side">laterali</span> ·
+          <span data-i18n="guide_arrows">frecce equivalenti</span>
+        </p>
+        <p><strong>Scroll</strong> <span data-i18n="guide_scroll_d">per lo zoom</span></p>
         <hr style="margin: 12px 0; border-color: rgba(255, 255, 255, 0.2)" />
-        <div style="margin-bottom: 8px"><strong>📍 Vai a sistema stellare:</strong></div>
+        <div style="margin-bottom: 8px">
+          <strong data-i18n="guide_goto">📍 Vai a sistema stellare:</strong>
+        </div>
         <input
           type="text"
           id="starSearch"
           placeholder="Cerca stella..."
+          data-i18n-placeholder="ph_star"
           style="
             width: 100%;
             padding: 8px;
@@ -597,22 +717,29 @@
         <hr style="margin: 12px 0; border-color: rgba(255, 255, 255, 0.2)" />
         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer">
           <input type="checkbox" id="showHyperlanes" checked />
-          <span>Mostra Hyperlanes</span>
+          <span data-i18n="guide_show_lanes">Mostra Hyperlanes</span>
         </label>
         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer">
           <input type="checkbox" id="showSectors" checked />
-          <span>Mostra Settori</span>
+          <span data-i18n="guide_show_sectors">Mostra Settori</span>
         </label>
       </div>
     </div>
 
     <!-- Interactive Radar Minimap HUD -->
-    <div id="minimapContainer" class="minimap-container" aria-label="Radar Minimappa"></div>
+    <div
+      id="minimapContainer"
+      class="minimap-container"
+      aria-label="Radar Minimappa"
+      data-i18n-aria="aria_minimap"
+    ></div>
 
     <div id="infoPanel" role="region" aria-live="polite" aria-labelledby="infoName">
       <div class="info-header">
         <h2 id="infoName">--</h2>
-        <button id="infoClose" aria-label="Chiudi informazioni">X</button>
+        <button id="infoClose" aria-label="Chiudi informazioni" data-i18n-aria="aria_close_info">
+          X
+        </button>
       </div>
       <div id="infoBody"></div>
     </div>

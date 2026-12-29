@@ -73,6 +73,9 @@ export function applyI18nToDOM(root = document) {
   root.querySelectorAll('[data-i18n-title]').forEach((el) => {
     el.title = t(el.getAttribute('data-i18n-title'));
   });
+  root.querySelectorAll('[data-i18n-tooltip]').forEach((el) => {
+    el.dataset.tooltip = t(el.getAttribute('data-i18n-tooltip'));
+  });
   root.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
     el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
   });

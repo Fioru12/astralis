@@ -1,7 +1,13 @@
 @echo off
 title Sistema Solare 3D - Produzione
-cd /d "%~dp0"
+cd /d "%~dp0..\.."
 echo Avvio Sistema Solare 3D in modalita produzione...
-npm run build
-npm run preview
+rem "call" e' necessario: npm e' uno script .cmd e senza call il file si ferma qui.
+call npm run build
+if errorlevel 1 (
+    echo [ERRORE] Build fallita!
+    pause
+    exit /b 1
+)
+call npm run preview
 pause

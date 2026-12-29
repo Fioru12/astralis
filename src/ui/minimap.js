@@ -4,6 +4,9 @@
  * Renders real-time planetary orbits, planet blips, camera view cone, and galactic stars.
  */
 
+import { getLang, t } from '../i18n/index.js';
+import { getBodyLabel } from '../data/celestialData.js';
+
 export class Minimap {
   constructor(options = {}) {
     this.container = options.container || document.getElementById('minimapContainer');
@@ -31,9 +34,9 @@ export class Minimap {
           <span class="minimap-title" id="minimapTitle">RADAR</span>
         </div>
         <div class="minimap-controls">
-          <button class="minimap-btn" id="minimapZoomIn" title="Zoom Avanti" aria-label="Zoom avanti">+</button>
-          <button class="minimap-btn" id="minimapZoomOut" title="Zoom Indietro" aria-label="Zoom indietro">-</button>
-          <button class="minimap-btn" id="minimapToggleCollapse" title="Riduci/Espandi" aria-label="Riduci radar">_</button>
+          <button class="minimap-btn" id="minimapZoomIn" title="${t('radar_zoom_in')}" aria-label="${t('radar_zoom_in')}" data-i18n-title="radar_zoom_in" data-i18n-aria="radar_zoom_in">+</button>
+          <button class="minimap-btn" id="minimapZoomOut" title="${t('radar_zoom_out')}" aria-label="${t('radar_zoom_out')}" data-i18n-title="radar_zoom_out" data-i18n-aria="radar_zoom_out">-</button>
+          <button class="minimap-btn" id="minimapToggleCollapse" title="${t('radar_collapse')}" aria-label="${t('radar_collapse')}" data-i18n-title="radar_collapse" data-i18n-aria="radar_collapse">_</button>
         </div>
       </div>
       <div class="minimap-canvas-wrap" id="minimapCanvasWrap">
@@ -134,7 +137,7 @@ export class Minimap {
 
     if (isGalaxyMode) {
       this._renderGalacticMode(ctx, w, h, allBodies, cameraSystem);
-      if (this.titleEl) this.titleEl.textContent = 'RADAR GALASSIA';
+      if (this.titleEl) this.titleEl.textContent = t('radar_galaxy');
       if (this.scaleEl) this.scaleEl.textContent = '1000 LY';
       return;
     }
@@ -167,9 +170,9 @@ export class Minimap {
     const isSunSystem = hostStar.key === 'Sun';
 
     if (this.titleEl) {
-      this.titleEl.textContent = `RADAR ${
-        hostStar.label ? hostStar.label.toUpperCase() : 'SISTEMA'
-      }`;
+      this.titleEl.textContent = t('radar_title', {
+        name: (getBodyLabel(hostStar, getLang()) || hostStar.key || '').toUpperCase(),
+      });
     }
     this._updateScaleLabel();
 

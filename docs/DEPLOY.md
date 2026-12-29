@@ -4,7 +4,7 @@
 
 ### Metodo A: Drag & Drop
 
-1. Esegui `build.bat` o `npm run build`
+1. Esegui `scripts/windows/build.bat` o `npm run build`
 2. Apri https://app.netlify.com/drop
 3. Trascina la cartella `dist/` sulla pagina
 4. Fatto! Il sito e online
