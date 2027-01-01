@@ -14,5 +14,6 @@ if not exist "dist\index.html" (
     exit /b 1
 )
 
+echo Per fermare il server chiudi questa finestra.
 call npm run preview -- --open
 pause

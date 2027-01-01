@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import './dev-heartbeat.js'; // Keep dev server alive
 
 import { AU } from './utils/constants.js';
 import { julianDate, createTooltip } from './utils/helpers.js';
@@ -49,6 +48,7 @@ import { updateComets } from './bodies/comets.js';
 import { updateDustBelts, updateAsteroidBelts } from './bodies/asteroidBelts.js';
 import { customCursor } from './ui/customCursor.js';
 import { particleEffects } from './ui/particleEffects.js';
+import { isSceneCovered } from './ui/sceneCover.js';
 import { toast } from './ui/toast.js';
 import { themeManager } from './core/theme.js';
 import { a11y } from './core/a11y.js';
@@ -476,7 +476,9 @@ function animate() {
       dt = Math.min((now - lastPerf) / 1000, 0.1);
     lastPerf = now;
 
-    adaptiveQuality.update(now);
+    // Sotto una vista a tutto schermo la simulazione va avanti ma non si disegna.
+    const covered = isSceneCovered();
+    if (!covered) adaptiveQuality.update(now);
 
     realScale.update(dt);
 
@@ -563,7 +565,7 @@ function animate() {
       : camera.position.length();
     soundManager.updateSpatialAudio(camDist);
 
-    composer.render();
+    if (!covered) composer.render();
   } catch (err) {
     // Log SOLO il primo errore identico (non cascata) e continua il rendering
     if (lastRenderError !== err.message) {
@@ -636,6 +638,7 @@ function startApp() {
   customCursor.init();
   particleEffects.init();
   document.addEventListener('visibilitychange', () => {
+    soundManager.setPageHidden(document.hidden);
     const reduceMotion = document.documentElement.getAttribute('data-reduce-motion') === '1';
     if (document.hidden || reduceMotion) {
       particleEffects.hide();

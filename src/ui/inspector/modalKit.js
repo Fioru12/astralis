@@ -5,6 +5,7 @@
  */
 
 import { getLang } from '../../i18n/index.js';
+import { coverScene } from '../sceneCover.js';
 
 const FADE_MS = 300;
 const FONT = "'Space Grotesk', system-ui, sans-serif";
@@ -27,8 +28,8 @@ function openFading(id, html, style) {
 }
 
 /** Vista a tutto schermo. */
-export const openFullscreen = (id, html, background) =>
-  openFading(id, html, {
+export function openFullscreen(id, html, background) {
+  const el = openFading(id, html, {
     position: 'fixed',
     inset: '0',
     width: '100vw',
@@ -43,6 +44,9 @@ export const openFullscreen = (id, html, background) =>
     transition: 'opacity 0.35s ease',
     fontFamily: FONT,
   });
+  coverScene(el, 450);
+  return el;
+}
 
 /** Scheda di dettaglio sopra una vista a tutto schermo. */
 export const openDetailCard = (id, html, background = 'rgba(2, 4, 10, 0.88)') =>

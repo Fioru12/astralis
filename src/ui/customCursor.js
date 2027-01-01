@@ -9,6 +9,7 @@ export class CustomCursor {
     this.trail = [];
     this.maxTrail = 8;
     this.enabled = false;
+    this.animationId = null;
     this.pos = { x: 0, y: 0 };
   }
 
@@ -103,20 +104,22 @@ export class CustomCursor {
       p.el.style.height = 6 - i * 0.5 + 'px';
     });
 
-    requestAnimationFrame(() => this.animate());
+    this.animationId = requestAnimationFrame(() => this.animate());
   }
 
   hide() {
     if (this.cursor) this.cursor.style.display = 'none';
     this.trail.forEach((p) => (p.el.style.display = 'none'));
     this.enabled = false;
+    cancelAnimationFrame(this.animationId);
   }
 
   show() {
-    if (!this.cursor) return;
-    if (this.cursor) this.cursor.style.display = 'block';
+    if (!this.cursor || this.enabled) return;
+    this.cursor.style.display = 'block';
     this.trail.forEach((p) => (p.el.style.display = 'block'));
     this.enabled = true;
+    this.animate();
   }
 
   toggle() {

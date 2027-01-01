@@ -5,6 +5,7 @@
 ```bash
 # Development
 npm run dev              # Start dev server (http://localhost:5173)
+npm run dev:auto         # Same, but stops by itself when you close the page
 npm run build            # Production build
 
 # Code Quality

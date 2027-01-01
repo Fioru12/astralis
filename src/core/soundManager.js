@@ -67,6 +67,12 @@ export class SoundManager {
     return this.enabled;
   }
 
+  /** A scheda nascosta l'audio si sospende, così non consuma risorse. */
+  setPageHidden(hidden) {
+    if (hidden) void this.ctx?.suspend();
+    else if (this.enabled) void this.ctx?.resume();
+  }
+
   isEnabled() {
     return this.enabled;
   }
@@ -78,6 +84,7 @@ export class SoundManager {
     if (!this._ensureCtx()) return;
     if (this.ambient8D) return;
     const ctx = this.ctx;
+    void ctx.resume();
 
     // Master 8D Panner Node (Stereo Panning Orbitale 8D)
     let panner = null;
@@ -238,6 +245,7 @@ export class SoundManager {
     setTimeout(() => {
       oscs.forEach((o) => o.stop());
       lfo.stop();
+      if (!this.enabled) void this.ctx.suspend();
     }, 850);
     this.ambient8D = null;
   }

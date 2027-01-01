@@ -133,9 +133,9 @@ export class ParticleEffects {
   }
 
   show() {
-    if (!this.canvas) return;
+    if (!this.canvas || this.enabled) return;
     this.enabled = true;
-    if (this.canvas) this.canvas.style.display = 'block';
+    this.canvas.style.display = 'block';
     this.animate();
   }
 
